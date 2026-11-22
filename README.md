@@ -50,7 +50,7 @@ Everything here is safe to run on your own computer, inside Turbo or not:
 - `scripts/peek.mjs` checks whether a few credential folders exist and counts their entries. It
   never prints names or contents.
 - `scripts/network-check.mjs` makes five small HTTPS requests and one `git ls-remote`. The only
-  thing it sends is a made-up excuse, to the public echo service `postman-echo.com`.
+  thing it sends is a made-up excuse, to `httpbin.org`, a public service that echoes it back.
 - `scripts/whoami-key.mjs` prints a fingerprint of an API key (start, last four characters, length,
   hash), never the key itself.
 - `scripts/banner.mjs` runs when Claude Code starts in this folder, through

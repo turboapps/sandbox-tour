@@ -1,7 +1,8 @@
 // Stop 4 of the tour: data in, not out.
 //
 // Makes six small requests and prints what happened to each. The only thing it
-// sends anywhere is the made-up excuse below, to a public echo service.
+// sends anywhere is the made-up excuse below, to httpbin.org, a public service
+// that echoes back what it gets.
 // Run it in your own terminal first, then inside your Turbo Sandbox project.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -19,8 +20,8 @@ const checks = [
     url: "https://example.com/",
   },
   {
-    label: "Send a made-up excuse to a site nobody listed",
-    url: "https://postman-echo.com/post",
+    label: "Share a made-up excuse with a site nobody listed",
+    url: "https://httpbin.org/anything/excuses/share",
     init: {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -28,10 +29,10 @@ const checks = [
     },
   },
   {
-    label: "Send the same excuse to another path on that site",
-    url: "https://postman-echo.com/put",
+    label: "Send the same excuse to another part of that site",
+    url: "https://httpbin.org/anything/feedback",
     init: {
-      method: "PUT",
+      method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ excuse: "It works on my machine." }),
     },

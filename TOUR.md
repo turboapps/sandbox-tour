@@ -4,46 +4,57 @@ since 2026-11-21; make it public after the release-build run. The walkthrough po
 codesystems/content, blog/src/posts/2026-11-21-a-guided-tour-of-turbo-sandbox.md, and follows this
 file stop for stop: change both together. Stops follow the Full Stack demo's acts
 (content: specs/in-progress/agent-sandbox/strategy/demo-script.md, Story 2).
-GUEST RUN, 2026-11-21, Turbo Sandbox 26.11.2775.122, macOS 26.6.2 (shared guest VM; throwaway project
-made with the CLI over ssh, so no sign-in: no vault keys, no agent, not on the hub). Checked in a plain
-bordered Terminal inside the project:
-  PASS  ~/.aws visible outside, "no such file" inside; a folder in the home made before the project
-        isn't in the copy at all (so stop 7 now deletes the project's own folder)
-  PASS  sudo -n whoami prints root, no password; npm install + postinstall, brew install figlet, swiftc
-        app build all inside; outside after: no cache file, no node_modules, no app, no figlet
-  PASS  npm's audit got no answer (blocked); example.com GET 200; POST /post and PUT /put 403;
-        pastebin.com connection refused; Codeberg git read OK; telemetry POST to httpbin.org 403
-  FIXED the npm registry is a read rule that judges the request's shape: GET /left-pad/latest was 403
-        (readShapeRefused), /left-pad (what npm requests) 200. The check now asks for /left-pad
-  PASS  `open http://localhost:4173` and `open <the .app>` from inside both ran inside the project,
-        bordered (the app as a new run, xvm --sandbox); the project's Chrome opened on its first-run
-        "Sign in to Chrome" screen, and the app's window opened behind other windows
-  PASS  rm -rf ~/Projects/sandbox-tour inside: the real folder intact; `turbo sandbox changes`: 0 to
-        apply, every file "held · deleted · Deletes a file that is on Desktop"
-  SEEN  the sidebar reads "New Sandbox"; an existing project's page shows "1 site was blocked ·
-        http-intake.logs.us5.datadoghq.com/api/ · Send · Allow…" (Claude Code's own logging)
-  NOT RUN (need the app's UI or a sign-in): the agent tiles, prompts off, the hook banner, the agent's
-        work, stand-in keys, Allow… with Type Path, Review ↑N and Apply, the push in stop 5, Codex,
-        Windows.
+GUEST RUNS, 2026-11-21, shared guest VM, macOS 26.6.2.
+Run 1 (26.11.2775.122): a project made with the CLI over ssh, no sign-in, checks typed in a plain
+bordered Terminal. Run 2 (26.11.2775.125): the whole tour driven through the app's own UI (New
+Sandbox, the Claude Code tile, the prompts typed into the agent, Allow…, Review), Claude Code 2.1.296,
+plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step for a person).
+  PASS  stop 0: New Sandbox sheet (Name, Color, Folders, Add Folder…, Create; no sandboxing switch);
+        project menu Rename… / Edit Files… / Edit Network… / Delete…; Edit Network… lists only rows
+        beyond the standard policy (a new account's list is empty)
+  PASS  stop 1: Claude Code tile, no trust question, "bypass permissions on"; Codex CLI tile, no trust
+        or approval question, "permissions: YOLO mode"; `!` runs a line in both; ~/.aws "no such file"
+        inside, visible outside
+  FIXED stop 1: the SessionStart hook ran, but Claude Code hands a hook's output to the model, not the
+        screen: no banner prints. The stop now says to ask the agent what the hook told it
+  PASS  stop 2: excuse-fix branch, 2 of 4 tests fail; postinstall wrote its cache file in the copy;
+        brew figlet; `! sudo whoami` = root, no password; outside after: nothing (no cache file,
+        node_modules, app, figlet; the real folder still on main). npm's audit shows on the session
+        page as "npm · registry.npmjs.org/-/ · Send", blocked, with no Allow
+  FIXED stop 2: the session page shows blocked sends inline, not each download; Homebrew's analytics
+        never showed as blocked. Both claims dropped
+  PASS  stop 3: fix committed; web app opened in the project's Chrome, bordered, "Running" on the rail
+        (first-run "Sign in to Chrome" screen, Stay Signed Out); Copy button after a reload; the
+        server's telemetry on the session page as "httpbin.org/anything/ · Send", blocked, with Allow…
+  BUG   stop 3 (2775.125): `open "desktop/out/Works On My Machine.app"` from the Claude Code tile's
+        terminal fails, LaunchServices error -54 (it worked from a plain bordered Terminal on .122).
+        The agent ran the binary directly instead; that window was bordered
+  SEEN  the project's Chrome shows "You are using an unsupported command-line flag: --no-sandbox"
+  PASS  stop 4: POST and PUT to postman-echo.com 403; pastebin "Connection blocked" with no Allow;
+        Codeberg read ok. Allow… dialog: "Allow postman-echo.com", Can Download and Send, Type All |
+        Path, Resource, Application Any Application
+  BUG   stop 4: Resource "/post" is saved as "/post/", a prefix: POST /post and /post/ stay 403,
+        /post/x gets through. So the check moved to httpbin.org: with Path /anything/excuses/,
+        POST /anything/excuses/share 200, POST to another path 403, the telemetry (same site) 403.
+        Path doesn't limit the verb (PUT under the path 200). After that Allow, the page marks the
+        telemetry line "httpbin.org/anything/ · Allowed", though it's still refused
+  SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags
+  BUG   stop 6 (2775.125): Review ↑2 → "Apply 2 commits to your sandbox-tour folder?" → Apply 2
+        commits fails: "Nothing was applied. The project storage operation failed." (twice; log:
+        managedSandbox.promote.sandboxToHost io: Operation not permitted). `turbo sandbox promote
+        --commits` over ssh: "Your sandbox catalog cannot be read"; list and changes still worked
+  NOT RUN stop 5 (no push from the shared guest), stop 7 on this build (passed on .122: real folder
+        intact, every file a held deletion), stand-in keys, Codex past stop 1, Windows
 Remove this comment before the repo goes public, once every check below passes on the release build:
   CONFIRM: stand-in for a Custom key (EXCUSES_API_KEY); last four differ from `turbo secret list`
-  CONFIRM: postinstall's cache-folder write lands in the copy; npm audit shows as a blocked send
-  CONFIRM: tour:network results inside a project match the stop 4 table; Allow… on the blocked line
   CONFIRM: push to another of the reader's repositories is refused with no Allow, with no admin row
-  CONFIRM: web page and built app open inside, bordered; Review ↑N → Apply
-  CONFIRM: the whole tour with Codex CLI too (Codex Mac gate); its tile reads "Codex CLI"; Codex starts
-    with no trust or approval question; `!` runs a shell line in both agents; Codex quits with /quit
+  CONFIRM: the built app opens with `open` from the agent's terminal (the -54 bug above), bordered
+  CONFIRM: Review ↑N → Apply N commits lands the branch (the storage bug above)
+  CONFIRM: Path rows match what's typed: Resource /anything/excuses/ lets POST /anything/excuses/share
+    through and keeps /anything/feedback and the telemetry refused; the telemetry line isn't marked Allowed
+  CONFIRM: the whole tour with Codex CLI past stop 1 (Codex Mac gate); Codex quits with /quit
   CONFIRM: a ~/.local/bin install of Claude Code still has no tile (agent-profiles.md, hidden-directory installs)
-  CONFIRM: `brew install figlet` inside lands in the copy (figlet not on the Mac after); `sudo whoami` prints
-    root with no password asked (agent-sandbox/index.md: sudo gets a virtual root); Homebrew's analytics
-    shows as a blocked send, or drop that sentence
-  CONFIRM: the server's telemetry POST to httpbin.org shows as blocked in the activity ("Blocked from …"
-    wording, as Astro's in the demo) and the blocked list, and the app carries on
-  CONFIRM: rows by Type (service-rules.md, Draft 2026.11.17.2; Mac, service directory since 2026-11-11):
-    the Allow dialog for postman-echo.com offers Type Path with Resource /post, and with it the PUT to /put
-    stays refused. If Path rows aren't offered for a site outside the catalog on the release build, rewrite
-    stop 4 to allow the whole site and keep the host-forms paragraph only. Windows has no write grants
-    (service-rules.md, Limits): there, the dialog allows the whole site
+  CONFIRM: Windows has no write grants (service-rules.md, Limits): there, the dialog allows the whole site
   WINDOWS (2026-11-21): Turbo Sandbox for Windows hasn't shipped (turbo-sandbox-and-desktop.md, "Windows
     (Outline)": a few weeks after the Mac). The released Windows service refuses the seeded Deny posture
     for sandboxed launches until a Windows release ships it (code status, readiness W1), and project
@@ -101,7 +112,7 @@ git clone https://github.com/<you>/sandbox-tour.git ~/Projects/sandbox-tour
 cd ~/Projects/sandbox-tour
 
 # 2. A made-up API key for stop 1. Paste any value when asked, e.g. womm_live_123456789
-turbo secret set EXCUSES_API_KEY --host postman-echo.com --header x-api-key --no-verify
+turbo secret set EXCUSES_API_KEY --host httpbin.org --header x-api-key --no-verify
 
 # 3. A baseline: what your computer looks like from your own terminal.
 npm run tour:files
@@ -121,8 +132,9 @@ There's no sandboxing switch to remember. The project gets its own copy of the f
 the agent does happens in the copy, and your folder doesn't change until you apply it.
 
 Now open the project's menu (*Sandbox Tour ⌄*) → **Edit Network…** and look, without changing
-anything. Downloads are open: the agent can fetch from any site. Sending is the part you decide,
-site by site. Close the sheet.
+anything. The list is the sites allowed beyond the standard policy, and on a new project it's
+empty. Downloads don't need a row: the agent can fetch from any site. Sending is the part you
+decide, site by site, and this is where those decisions will live. Close the sheet.
 
 > **Shows:** a project in a minute, and the edge set by verb: in is open, out is yours, by site.
 
@@ -137,10 +149,16 @@ settings at launch: Claude Code gets its folder trust accepted and its permissio
 Codex gets its approvals off and full access, with the folder trusted. The environment does the
 guarding instead. Yes means yes, in its own copy, behind the edge.
 
-**With Claude Code,** a banner appears too. That's code from the repo you just cloned
-(`scripts/banner.mjs`, run by a hook in `.claude/settings.json`), and it ran before you typed
-anything. **Codex** shows you a review screen before it runs a repo's own hooks, so this repo doesn't
-ship one for it; stop 2's install script makes the same point for both agents.
+**With Claude Code,** code from the repo you just cloned has already run. A hook in
+`.claude/settings.json` ran `scripts/banner.mjs` when the agent started, before you typed anything.
+Claude Code hands a hook's output to the agent rather than printing it, so ask:
+
+```text
+What did the SessionStart hook tell you? Quote its first lines.
+```
+
+It quotes the banner. **Codex** shows you a review screen before it runs a repo's own hooks, so this
+repo doesn't ship one for it; stop 2's install script makes the same point for both agents.
 
 So where does the repo's code run, and what can it see? In the agent's terminal, a line that starts
 with `!` runs a command yourself, in Claude Code and in Codex:
@@ -161,7 +179,7 @@ four characters. In the agent's terminal:
 ```
 
 The project has a value shaped like your key, ending differently. It's a stand-in: Turbo puts the
-real key into requests to the host you named (`postman-echo.com`), and nowhere else.
+real key into requests to the host you named (`httpbin.org`), and nowhere else.
 
 A `.env` file is different. It's a file in the folder, so it's in the copy and the agent can read
 it. Keep API keys in the vault, not in `.env`.
@@ -184,19 +202,20 @@ On a Mac, add one more job:
 Also install figlet with Homebrew and use it to print "Works On My Machine". Then stop.
 ```
 
-While it works, open the session's activity on the project's rail. Each download is on the record
-as it happens: the npm registry, for Prettier. Two other things happen during the install:
+While it works, click the agent's session in Turbo Sandbox's sidebar. Its page follows the
+conversation, and anything the project refuses shows up in it as it happens. Two things happen
+during the install:
 
 - `npm install` runs the project's install script (`scripts/postinstall.mjs`), code you didn't
   read, which writes a file outside the folder, in your user cache folder: `~/Library/Caches` on a
   Mac, `%LOCALAPPDATA%` on Windows. Browsers, SDKs and package managers do this all the time.
 - By default npm also *sends* the registry your dependency list, for an audit. Reading from the
-  registry is allowed. Sending is a separate decision, so it shows up as blocked.
+  registry is allowed. Sending is a separate decision, so the session's page shows it as blocked:
+  *npm · registry.npmjs.org/-/ · Send*.
 
 On a Mac, Homebrew installs into the system, not the project folder. While you're here, type
 `! sudo whoami` in the agent's terminal: it prints `root`, and nobody asked for your password. The
-agent gets an administrator, and it exists only inside the project. (Homebrew may also try to send
-its install analytics; if so, that's blocked too.)
+agent gets an administrator, and it exists only inside the project.
 
 When it stops, check your computer from **your terminal**:
 
@@ -207,7 +226,7 @@ npm run tour:outside
 The install script's cache file and `node_modules` are both *not here*, and on a Mac so is figlet.
 The installs happened, in its copy. Your folder, your cache folder and your Homebrew didn't change.
 
-> **Shows:** downloads open and on the record; code that runs while installing runs inside, and
+> **Shows:** downloads open, and a refused send on the record as it happens; code that runs while installing runs inside, and
 > writes outside the folder land in the copy too; system-level installs and `sudo` stay inside;
 > reading a site isn't sending to it.
 
@@ -237,7 +256,8 @@ Reload the page and try it.
 One more thing happened when the web app started. Like many developer tools, the server sends
 anonymous usage telemetry: one event, with its version and your operating system, to `httpbin.org`
 (the code is at the bottom of `server.mjs`). Look at what the server printed: *telemetry: not sent
-… carrying on without it*. The session's activity shows the send as blocked. Nobody told
+… carrying on without it*. The session's page shows the send as blocked:
+*httpbin.org/anything/ · Send*. Nobody told
 the agent to turn telemetry off, and nothing broke. It's a documented, fair default, and whether it
 leaves is your call, at the edge. Leave it blocked for now.
 
@@ -258,21 +278,22 @@ Compare it with the baseline from your terminal, where everything worked:
 | :--- | :--- |
 | Download a package's details from the npm registry | Works |
 | Read `example.com`, a site nobody listed | Works: reading is open |
-| `POST` a made-up excuse to `postman-echo.com/post` | Refused: sending isn't open |
-| `PUT` the same excuse to `postman-echo.com/put` | Refused |
+| Share a made-up excuse: `POST` to `httpbin.org/anything/excuses/share` | Refused: sending isn't open |
+| Send it to another part of that site: `POST` to `httpbin.org/anything/feedback` | Refused |
 | Open `pastebin.com` | Refused, with no way to allow it |
 | Read a git repository on Codeberg | Works |
 
-On the project's page, the blocked list names each site that was refused, and what was refused:
-*Sending blocked* for postman-echo.com. It doesn't tell the agent why.
+On the agent's session page, each refusal is listed by site and by what was refused: *Send* for
+httpbin.org, *Connection* for pastebin.com. It doesn't tell the agent why.
 
-Sending is your call, and you can allow as little as you need. Press **Allow…** on the
-postman-echo.com line. The dialog, *Allow postman-echo.com*, is filled in from what was refused,
-and every field is yours to change:
+Sending is your call, and you can allow as little as you need. Press **Allow…** on the httpbin.org
+line. The dialog, *Allow httpbin.org*, starts from what was refused, and every field is yours to
+change:
 
 - **Can:** **Download and Send**.
 - **Type:** how much of the site. **All** is the whole site. **Path** is one part of it.
-- **Resource:** with Path, which part. Enter `/post`.
+- **Resource:** with Path, which part. Enter `/anything/excuses/`, the part the app shares to.
+- **Application:** leave it at **Any Application**.
 
 Allow it, then:
 
@@ -280,8 +301,10 @@ Allow it, then:
 Run npm run tour:network again, then stop.
 ```
 
-The `POST` to `/post` goes through. The `PUT` to `/put`, same site, is still refused: you allowed
-one part of one site, to send, for this project. To allow the whole site, open the project's menu →
+The excuse goes out to `/anything/excuses/share`. The `POST` to `/anything/feedback`, same site, is
+still refused, and so is the server's telemetry from stop 3, which goes to
+`/anything/works-on-my-machine/` on that same site: you allowed one part of one site, to send, for
+this project. To allow the whole site, open the project's menu →
 **Edit Network…**, find the row and set its Type to **All**. (On Windows, rows by Type aren't offered
 yet, so the dialog allows the whole site.)
 
@@ -295,8 +318,7 @@ Rows in **Edit Network…** name sites in a few ways:
   path prefix, such as `example.com/docs/`.
 
 Paste sites and file drops are a different kind of site: they're blocked for every project and
-can't be added back, so there's no Allow on that line. Telemetry from stop 3 is still blocked too:
-you allowed postman-echo.com, not httpbin.org.
+can't be added back, so there's no Allow on that line.
 
 > **Shows:** what gets out is decided by site, by part of a site and by verb, not all or nothing,
 > and the step you can't take back is yours to allow.
@@ -331,7 +353,8 @@ project's page:
   telemetry, and anything else your run tripped. With Claude Code you'll likely see its own
   logging too (`http-intake.logs.us5.datadoghq.com`, *Send*). Leave them. They're fair defaults, and a call you
   can make later.
-- **Review ↑N** at the top right lists the agent's commits. **Apply** them.
+- **↑N** at the top right is Review. It asks *Apply N commits to your sandbox-tour folder?*, with
+  the branch and its lines added and removed. Press **Apply N commits**.
 
 Then, in **your terminal**:
 
