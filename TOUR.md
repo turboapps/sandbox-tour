@@ -47,8 +47,8 @@ stops 0-4, 6, 7, then Codex CLI (YOLO mode) stops 1-4 and 6 in a second project 
         The agent ran the binary directly instead; that window was bordered
         FIXED in 2775.130 (guest-proven from the tile): the build outran Claude Code's Bash timeout, the
         first open came before the bundle existed (rightly refused), and the broker's cached Bundle(path:)
-        refused the later one. vm-mac 02ecd1c2a + dcdb12fbe (in 2775.131 too) and client 9d47b5665 (gate),
-        not on origin yet: push waits on Kenji
+        refused the later one. On origin as vm-mac 767f0d757 + 7ca111ea8 and client a503f8c24 (gate);
+        built as 02ecd1c2a + dcdb12fbe into 2775.130 and 2775.131
   SEEN  the project's Chrome shows "You are using an unsupported command-line flag: --no-sandbox" (not a bug fix: needs a Chrome setting in Turbo Sandbox's policy, Kenji's call)
   PASS  stop 4: POST and PUT to postman-echo.com 403; pastebin "Connection blocked" with no Allow;
         Codeberg read ok. Allow… dialog: "Allow postman-echo.com", Can Download and Send, Type All |
