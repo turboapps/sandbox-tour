@@ -41,7 +41,7 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         telemetry line "httpbin.org/anything/ · Allowed", though it's still refused
         FIXED 2026-11-22: a Path matches itself (/post passes /post, /post/, /post/x, not /postage), vm-mac
         8a97b61c9; a line reads Allowed only when the grant covers it, client 7623407cc. Both on origin.
-        Guest check owed on the first cut that carries both
+        Not in 2775.129; first guest build 2775.130 or later (CI: Build: Mac #1409). Guest check owed there
   SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags (fixed, client 332ad09dc, on origin)
   BUG   stop 6 (2775.125): Review ↑2 → "Apply 2 commits to your sandbox-tour folder?" → Apply 2
         commits fails: "Nothing was applied. The project storage operation failed." (twice; log:
