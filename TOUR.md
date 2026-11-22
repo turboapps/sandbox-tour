@@ -31,7 +31,8 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         The agent ran the binary directly instead; that window was bordered
         FIXED in 2775.130 (guest-proven from the tile): the build outran Claude Code's Bash timeout, the
         first open came before the bundle existed (rightly refused), and the broker's cached Bundle(path:)
-        refused the later one. vm-mac 02ecd1c2a + dcdb12fbe and client 9d47b5665 (gate), push waits on Kenji
+        refused the later one. vm-mac 02ecd1c2a + dcdb12fbe (in 2775.131 too) and client 9d47b5665 (gate),
+        not on origin yet: push waits on Kenji
   SEEN  the project's Chrome shows "You are using an unsupported command-line flag: --no-sandbox" (not a bug fix: needs a Chrome setting in Turbo Sandbox's policy, Kenji's call)
   PASS  stop 4: POST and PUT to postman-echo.com 403; pastebin "Connection blocked" with no Allow;
         Codeberg read ok. Allow… dialog: "Allow postman-echo.com", Can Download and Send, Type All |
@@ -58,8 +59,8 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         --commits` over ssh: "Your sandbox catalog cannot be read"; list and changes still worked
         FIXED in 2775.129 (guest-proven by the fix session): the file worker's profile left out a folder
         missing when it started, and the folder was re-cloned at the same path between runs. vm-mac
-        9f927a4ce (on origin), client 2b526a928 (CLI message, local master). Empty tmp_objdir
-        leftover fixed in vm-mac e8f6a2797, not in 2775.130. Before .129: after re-cloning at the same
+        9f927a4ce, client 2b526a928 (CLI message), both on origin. Empty tmp_objdir leftover fixed in
+        vm-mac 1b45cea5f (on origin); on 2775.131 Apply left nothing in .git/objects (fix session's check). Before .129: after re-cloning at the same
         path, import any other folder once before Apply
   NOT RUN stop 5 (no push from the shared guest), stop 7 on this build (passed on .122: real folder
         intact, every file a held deletion), stand-in keys, Codex past stop 1, Windows
