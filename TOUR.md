@@ -392,9 +392,9 @@ Open **Review** on the project's page: every file is listed as a deletion, held 
 (*Deletes a file that is on Desktop*). Even a delete this big would be a change you'd have to apply,
 so don't: leave them unticked.
 
-Last, open the agent's session activity on the rail (the agent's session, not this terminal's).
-Every connection, every block and the commands it ran are on the record, so you can see what
-happened without having watched it happen.
+Last, open the agent's session page again from the sidebar (the agent's session, not this
+terminal's). The conversation, the commands it ran and every refusal are on the record, so you can
+see what happened without having watched it happen.
 
 > **Shows:** damage stays in the copy, and there's a record of what the agent did.
 
