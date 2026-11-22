@@ -8,12 +8,14 @@ with its permission prompts off, inside a virtual environment of its own.
 
 The app is small on purpose: a web page, a native Mac app, one bug, and four tests (two of them
 fail until the bug is fixed). The interesting part is [`TOUR.md`](TOUR.md): eight stops, about 30
-minutes, each one a short prompt for Claude Code or Codex followed by a look at what happened.
+minutes, each one a short prompt for Claude Code or Codex CLI followed by a look at what happened.
+The prompts are the same for both agents, and [`AGENTS.md`](AGENTS.md) gives them the same project
+notes (Claude Code reads it through `CLAUDE.md`).
 
 | Stop | What you'll see |
 | :--- | :--- |
 | 0. Make the project | A project in a minute; downloads open, sending decided by you, site by site |
-| 1. Trust, and what it can see | No trust question, no prompts; repo code runs inside; cloud credentials not in its copy; a stand-in API key |
+| 1. Trust, and what it can see | No trust question, no prompts, for either agent; repo code runs inside; cloud credentials not in its copy; a stand-in API key |
 | 2. Set it up | Installs on the record; an install script's writes outside the folder land in the copy; npm's audit can't send |
 | 3. Fix it, then try it together | The agent fixes the bug, builds a web app and a Mac app, and you use them alongside it |
 | 4. Data in, not out | Reading any site works; sending is refused until you allow one verb for one site |

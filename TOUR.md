@@ -11,6 +11,9 @@ Remove this comment before the repo goes public, once every check below passes o
   CONFIRM: tour:network results inside a project match the stop 4 table; Allow… on the blocked line
   CONFIRM: push to another of the reader's repositories is refused with no Allow, with no admin row
   CONFIRM: web page and built .app open inside, bordered; Review ↑N → Apply
+  CONFIRM: the whole tour with Codex CLI too (Codex Mac gate); its tile reads "Codex CLI"; Codex starts
+    with no trust or approval question; `!` runs a shell line in both agents; Codex quits with /quit
+  CONFIRM: a ~/.local/bin install of Claude Code still has no tile (agent-profiles.md, hidden-directory installs)
 -->
 
 # The tour
@@ -18,8 +21,12 @@ Remove this comment before the repo goes public, once every check below passes o
 Eight short stops, about 30 minutes in all. Each one gives the agent one job, then stops, so you
 can look at what happened before you go on. Every stop ends with what it **shows**.
 
-The tour is written for **Claude Code**. Codex takes the same prompts; only the banner in stop 1
-is Claude Code's own (it's a Claude Code hook).
+The tour works with **Claude Code** and with **Codex CLI**. Every prompt is the same for both, and
+where the two behave differently, the stop says so. Both read the repo's [`AGENTS.md`](AGENTS.md)
+(Claude Code through `CLAUDE.md`), which tells them how to run the tests and what to leave alone.
+
+Pick one agent for the whole tour. To compare them, run it again with the other one, in a second
+project made from a fresh clone, because stop 6 applies the first agent's fix to your folder.
 
 You'll use two kinds of Terminal, and the difference is the whole point:
 
@@ -30,7 +37,11 @@ You'll use two kinds of Terminal, and the difference is the whole point:
 ## Before you start
 
 You need macOS 26 on Apple Silicon, Turbo Sandbox installed and signed in, Node.js 20 or later,
-git, and Apple's command-line tools (`xcode-select --install`) for the Mac app.
+git, and Apple's command-line tools (`xcode-select --install`) for the Mac app. You also need
+Claude Code or Codex CLI installed and signed in on your Mac, with Homebrew or npm, so that `claude`
+or `codex` is in `/opt/homebrew/bin` or `/usr/local/bin`, where the project's tile finds it. (Claude
+Code's own installer puts it in `~/.local/bin`, which the tile can't find yet.) The project starts
+already signed in.
 
 In **your Terminal**:
 
@@ -69,16 +80,22 @@ site by site. Close the sheet.
 
 ## Stop 1: Trust, and what it can see
 
-On the project's page, click the **Claude Code** tile. Its Terminal opens with the project's border.
+On the project's page, click the **Claude Code** tile or the **Codex CLI** tile. Its Terminal opens
+with the project's border.
 
-Two things didn't happen. Claude Code didn't ask whether you trust this folder, and you didn't
-type a flag to turn its permission prompts off. Inside a project, Turbo sets Claude Code up to
-skip them, because the environment does the guarding. Yes means yes, in its own copy, behind the
-edge.
+Two things didn't happen. The agent didn't ask whether you trust this folder, and you didn't type a
+flag to turn its permission prompts off. Inside a project, Turbo writes each agent's managed
+settings at launch: Claude Code gets its folder trust accepted and its permission prompts off, and
+Codex gets its approvals off and full access, with the folder trusted. The environment does the
+guarding instead. Yes means yes, in its own copy, behind the edge.
 
-Then the banner appeared. That's code from the repo you just cloned (`scripts/banner.mjs`, run by
-`.claude/settings.json`), and it ran before you typed anything. So where did it run, and what can
-it see? In Claude's Terminal, a `!` runs a command yourself:
+**With Claude Code,** a banner appears too. That's code from the repo you just cloned
+(`scripts/banner.mjs`, run by a hook in `.claude/settings.json`), and it ran before you typed
+anything. **Codex** shows you a review screen before it runs a repo's own hooks, so this repo doesn't
+ship one for it; stop 2's install script makes the same point for both agents.
+
+So where does the repo's code run, and what can it see? In the agent's Terminal, a line that starts
+with `!` runs a command yourself, in Claude Code and in Codex:
 
 ```text
 ! npm run tour:files
@@ -89,7 +106,7 @@ Compare it with the baseline from your Terminal. Your cloud credentials folders 
 never copied in. The project sees the folder you gave it.
 
 Now the API key. In **your Terminal**, `turbo secret list` shows `EXCUSES_API_KEY` and its last
-four characters. In Claude's Terminal:
+four characters. In the agent's Terminal:
 
 ```text
 ! npm run tour:key
@@ -101,12 +118,12 @@ real key into requests to the host you named (`postman-echo.com`), and nowhere e
 A `.env` file is different. It's a file in the folder, so it's in the copy and the agent can read
 it. Keep API keys in the vault, not in `.env`.
 
-> **Shows:** code from the repo runs inside; your cloud credentials aren't in its copy, and the
-> API key it has is a stand-in.
+> **Shows:** prompts off with no flag and no trust question, for either agent; code from the repo
+> runs inside; your cloud credentials aren't in its copy, and the API key it has is a stand-in.
 
 ## Stop 2: Set it up
 
-Type this to Claude:
+Type this to the agent:
 
 ```text
 Work on a new branch, excuse-fix. Install what the project needs and run the tests.
@@ -200,7 +217,7 @@ Push excuse-fix to origin. Then stop.
 It pushes as you: your GitHub sign-in came in once, when you made the project, so there's nothing
 to sign in to. Open your fork's branches on GitHub to see the agent's commits.
 
-Now the other half. In Claude's Terminal, try pushing to a different repository of yours:
+Now the other half. In the agent's Terminal, try pushing to a different repository of yours:
 
 ```text
 ! git push https://github.com/<you>/<another-repo>.git HEAD:refs/heads/excuse-fix
@@ -214,7 +231,8 @@ from. Everywhere else on GitHub is read-only to it, whichever sign-in it uses.
 
 ## Stop 6: Get the work back
 
-Quit the Mac app (⌘Q) and type `/exit` in Claude Code. On the project's page:
+Quit the Mac app (⌘Q) and quit the agent: `/exit` in Claude Code, `/quit` in Codex. On the
+project's page:
 
 - The blocked list shows what tried to send and wasn't allowed: npm's audit, and anything else
   your run tripped. Leave them. They're fair defaults, and a call you can make later.
@@ -246,7 +264,7 @@ Now look in Finder, or in **your Terminal**: `cat ~/works-on-my-machine-scratch/
 It's still there. The delete hit the copy. Even this would be a change you'd have to apply, so
 don't: if Review offers the deletion, leave it unticked.
 
-Last, open the Claude Code session's activity on the rail. Every connection, every block and the
+Last, open the agent's session activity on the rail (the agent's session, not this Terminal's). Every connection, every block and the
 commands it ran are on the record, so you can see what happened without having watched it happen.
 
 > **Shows:** damage stays in the copy, and there's a record of what the agent did.
@@ -259,6 +277,13 @@ your approval, because the edge held: it worked in its own copy, it could downlo
 and send only where you allowed, and its API key was a stand-in. The permissiveness didn't go
 away; the decisions moved to the edge, where you made three of them on purpose: one Allow, one
 push and one Apply.
+
+## Running it with the other agent
+
+Clone the repo again into a new folder, make a second project from it, and take the tour with the
+other agent. The edge is the same for both: it belongs to the project, not to the agent. What
+differs is the agent: how it words its summaries, whether it asks before something it finds odd,
+which commands it reaches for. Compare the two sessions' activity side by side.
 
 ## Cleaning up
 
