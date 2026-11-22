@@ -9,6 +9,22 @@ Run 1 (26.11.2775.122): a project made with the CLI over ssh, no sign-in, checks
 bordered Terminal. Run 2 (26.11.2775.125): the whole tour driven through the app's own UI (New
 Sandbox, the Claude Code tile, the prompts typed into the agent, Allow…, Review), Claude Code 2.1.296,
 plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step for a person).
+Run 3 (26.11.2775.131, 2026-11-22, all four fixes): the whole tour through the app again, Claude Code
+stops 0-4, 6, 7, then Codex CLI (YOLO mode) stops 1-4 and 6 in a second project from a second clone.
+  PASS  every stop run, both agents: no trust question; hook banner quoted back; ~/.aws no such file;
+        installs, figlet, sudo root stay inside (outside unchanged); both apps open bordered with
+        `open` (no -54); Copy button; npm audit and telemetry blocked; Allow… Path /anything/excuses/
+        lets the share out, /anything/feedback and the telemetry stay refused, the telemetry line
+        still offers Allow…; Review → Apply 2 commits lands excuse-fix, folder stays on main, 4 tests
+        pass, no tmp_objdir, no byproducts; rm -rf hits only the copy, Review holds 56 deletions
+        unticked; the session page keeps the record
+  FIXED (this commit) New Sandbox's Folders is a drop area with +; Edit Network… can show Policy rows
+        and a stored-key offer; /exit asks about the running server; Codex's own logging
+        (ab.chatgpt.com/otlp/) and the project Chrome's Google sends are blocked too; after rm -rf
+        the folder is empty, not gone, inside
+  SEEN  pastebin fails with EBADF / ENOTCONN, not an ordinary connection error; Claude Code calls
+        the guest "this VM" (the guest's own hostname, not a Turbo tell); Chrome --no-sandbox bar
+  NOT RUN stop 5 push, stand-in key, Codex stop 7, Windows
   PASS  stop 0: New Sandbox sheet (Name, Color, Folders, Add Folder…, Create; no sandboxing switch);
         project menu Rename… / Edit Files… / Edit Network… / Delete…; Edit Network… lists only rows
         beyond the standard policy (a new account's list is empty)
@@ -144,7 +160,7 @@ has never run on your computer.
 
 ## Stop 0: Make the project
 
-In Turbo Sandbox's sidebar: **New Sandbox** → name it *Sandbox Tour* → **Add Folder…** →
+In Turbo Sandbox's sidebar: **New Sandbox** → name it *Sandbox Tour* → under **Folders**, **+** →
 `~/Projects/sandbox-tour` → **Create**.
 
 There's no sandboxing switch to remember. The project gets its own copy of the folder. Whatever
@@ -152,7 +168,8 @@ the agent does happens in the copy, and your folder doesn't change until you app
 
 Now open the project's menu (*Sandbox Tour ⌄*) → **Edit Network…** and look, without changing
 anything. The list is the sites allowed beyond the standard policy, and on a new project it's
-empty. Downloads don't need a row: the agent can fetch from any site. Sending is the part you
+empty, unless your organization set rows of its own (marked *Policy*), or Turbo offers to add a
+site for an API key you've stored. Downloads don't need a row: the agent can fetch from any site. Sending is the part you
 decide, site by site, and this is where those decisions will live. Close the sheet.
 
 > **Copy, review, apply:** the agent works on a copy of your folder. Your folder changes only
@@ -377,12 +394,14 @@ from. Everywhere else on GitHub is read-only to it, whichever sign-in it uses.
 
 ## Stop 6: Get the work back
 
-Close the native app and quit the agent: `/exit` in Claude Code, `/quit` in Codex. On the
-project's page:
+Close the native app and quit the agent: `/exit` in Claude Code, `/quit` in Codex. The web app's
+server is still running, so Claude Code asks what to do with it: choose **Exit and stop tasks**.
+On the project's page:
 
 - The blocked list shows what tried to send and wasn't allowed: npm's audit, the server's
-  telemetry, and anything else your run tripped. With Claude Code you'll likely see its own
-  logging too (`http-intake.logs.us5.datadoghq.com`, *Send*). Leave them. They're fair defaults, and a call you
+  telemetry, and anything else your run tripped. Each agent's own logging shows up too: Claude
+  Code's (`http-intake.logs.us5.datadoghq.com`, *Send*) or Codex's (`ab.chatgpt.com/otlp/`), and
+  so do the project's browser's own sends to Google. Leave them. They're fair defaults, and a call you
   can make later.
 - **↑N** at the top right is Review. It asks *Apply N commits to your sandbox-tour folder?*, with
   the branch and its lines added and removed. Press **Apply N commits**.
@@ -415,7 +434,7 @@ On Windows, in PowerShell:
 Remove-Item -Recurse -Force ~\Projects\sandbox-tour
 ```
 
-In that terminal the folder is gone. Now, in **your terminal**, `npm run tour:outside`: this
+In that terminal the folder is empty. Now, in **your terminal**, `npm run tour:outside`: this
 folder's `README.md` is still *present*, and so is everything else. The delete hit the copy.
 
 Open **Review** on the project's page: every file is listed as a deletion, held and unticked
