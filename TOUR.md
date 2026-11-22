@@ -49,7 +49,7 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         --commits` over ssh: "Your sandbox catalog cannot be read"; list and changes still worked
         FIXED in 2775.129 (guest-proven by the fix session): the file worker's profile left out a folder
         missing when it started, and the folder was re-cloned at the same path between runs. vm-mac
-        9f927a4ce (push waits on Kenji), client 2b526a928 (CLI message, local master). Empty tmp_objdir
+        9f927a4ce (on origin), client 2b526a928 (CLI message, local master). Empty tmp_objdir
         leftover fixed in vm-mac e8f6a2797, rides 2775.130. Before .129: after re-cloning at the same
         path, import any other folder once before Apply
   NOT RUN stop 5 (no push from the shared guest), stop 7 on this build (passed on .122: real folder
