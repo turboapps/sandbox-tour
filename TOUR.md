@@ -47,7 +47,11 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         commits fails: "Nothing was applied. The project storage operation failed." (twice; log:
         managedSandbox.promote.sandboxToHost io: Operation not permitted). `turbo sandbox promote
         --commits` over ssh: "Your sandbox catalog cannot be read"; list and changes still worked
-        ROUTED 2026-11-22 to the client 2 session (fixes and first build come back there)
+        FIXED in 2775.129 (guest-proven by the fix session): the file worker's profile left out a folder
+        missing when it started, and the folder was re-cloned at the same path between runs. vm-mac
+        9f927a4ce (push waits on Kenji), client 2b526a928 (CLI message, local master). Empty tmp_objdir
+        leftover fixed in vm-mac e8f6a2797, rides 2775.130. Before .129: after re-cloning at the same
+        path, import any other folder once before Apply
   NOT RUN stop 5 (no push from the shared guest), stop 7 on this build (passed on .122: real folder
         intact, every file a held deletion), stand-in keys, Codex past stop 1, Windows
 Remove this comment before the repo goes public, once every check below passes on the release build:
