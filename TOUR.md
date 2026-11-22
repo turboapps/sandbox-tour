@@ -30,7 +30,7 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         terminal fails, LaunchServices error -54 (it worked from a plain bordered Terminal on .122).
         The agent ran the binary directly instead; that window was bordered
         ROUTED 2026-11-22 to the client 2 session (fixes and first build come back there)
-  SEEN  the project's Chrome shows "You are using an unsupported command-line flag: --no-sandbox" (sent with the bugs)
+  SEEN  the project's Chrome shows "You are using an unsupported command-line flag: --no-sandbox" (not a bug fix: needs a Chrome setting in Turbo Sandbox's policy, Kenji's call)
   PASS  stop 4: POST and PUT to postman-echo.com 403; pastebin "Connection blocked" with no Allow;
         Codeberg read ok. Allow… dialog: "Allow postman-echo.com", Can Download and Send, Type All |
         Path, Resource, Application Any Application
@@ -39,8 +39,10 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         POST /anything/excuses/share 200, POST to another path 403, the telemetry (same site) 403.
         Path doesn't limit the verb (PUT under the path 200). After that Allow, the page marks the
         telemetry line "httpbin.org/anything/ · Allowed", though it's still refused
-        ROUTED 2026-11-22 to the client 2 session (both bugs; fixes and first build come back there)
-  SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags (sent with the bugs)
+        FIXED IN COMMITS 2026-11-22, not pushed, no build yet: a Path matches itself (/post passes /post,
+        /post/, /post/x, not /postage; vm-mac 8a97b61c9, client d1db13ff4); a line reads Allowed only when
+        the grant covers it (client d1db13ff4). Guest check owed on the first cut after the push
+  SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags (fixed in commit client 3b8f2db03, not pushed)
   BUG   stop 6 (2775.125): Review ↑2 → "Apply 2 commits to your sandbox-tour folder?" → Apply 2
         commits fails: "Nothing was applied. The project storage operation failed." (twice; log:
         managedSandbox.promote.sandboxToHost io: Operation not permitted). `turbo sandbox promote
