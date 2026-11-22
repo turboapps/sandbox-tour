@@ -1,5 +1,5 @@
 // Works On My Machine, as a native Mac app. `npm run app` builds it into desktop/out/.
-// Reads the excuses from excuses.json in the app bundle (make-app.sh puts it there).
+// Reads the excuses from excuses.json in the app bundle (scripts/build-app.mjs puts it there).
 import SwiftUI
 
 @main

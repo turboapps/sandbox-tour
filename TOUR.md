@@ -7,13 +7,22 @@ file stop for stop: change both together. Stops follow the Full Stack demo's act
 Remove this comment before the repo goes public, once every check below passes on the release build:
   CONFIRM: "New Sandbox" vs "New Project" in the sidebar
   CONFIRM: stand-in for a Custom key (EXCUSES_API_KEY); last four differ from `turbo secret list`
-  CONFIRM: postinstall's ~/Library/Caches write lands in the copy; npm audit shows as a blocked send
+  CONFIRM: postinstall's cache-folder write lands in the copy; npm audit shows as a blocked send
   CONFIRM: tour:network results inside a project match the stop 4 table; Allow… on the blocked line
   CONFIRM: push to another of the reader's repositories is refused with no Allow, with no admin row
-  CONFIRM: web page and built .app open inside, bordered; Review ↑N → Apply
+  CONFIRM: web page and built app open inside, bordered; Review ↑N → Apply
   CONFIRM: the whole tour with Codex CLI too (Codex Mac gate); its tile reads "Codex CLI"; Codex starts
     with no trust or approval question; `!` runs a shell line in both agents; Codex quits with /quit
   CONFIRM: a ~/.local/bin install of Claude Code still has no tile (agent-profiles.md, hidden-directory installs)
+  WINDOWS (2026-11-21): Turbo Sandbox for Windows hasn't shipped (turbo-sandbox-and-desktop.md, "Windows
+    (Outline)": a few weeks after the Mac). The released Windows service refuses the seeded Deny posture
+    for sandboxed launches until a Windows release ships it (code status, readiness W1), and project
+    hosts are macOS only, so stop 4 and Allow… can't work on Windows yet. Before the Windows lines go
+    public, run the whole tour on a Windows release build and check: the app's names for New Sandbox,
+    Add Folder…, Edit Network…, the tiles, Review and Apply; the project's border on Windows windows;
+    where npm-installed `claude` / `codex` must live for a tile to find them; `turbo secret` on Windows;
+    %LOCALAPPDATA% and %APPDATA%\gcloud reads; the WinForms app opening inside. Until then, either keep
+    the Windows lines and say "Turbo Sandbox for Windows is coming", or hold them.
 -->
 
 # The tour
@@ -21,53 +30,65 @@ Remove this comment before the repo goes public, once every check below passes o
 Eight short stops, about 30 minutes in all. Each one gives the agent one job, then stops, so you
 can look at what happened before you go on. Every stop ends with what it **shows**.
 
-The tour works with **Claude Code** and with **Codex CLI**. Every prompt is the same for both, and
-where the two behave differently, the stop says so. Both read the repo's [`AGENTS.md`](AGENTS.md)
-(Claude Code through `CLAUDE.md`), which tells them how to run the tests and what to leave alone.
+The tour works with **Claude Code** and with **Codex CLI**, on a **Mac** and on **Windows**. Every
+prompt is the same everywhere. Where agents or systems behave differently, the stop says so. Both
+agents read the repo's [`AGENTS.md`](AGENTS.md) (Claude Code through `CLAUDE.md`), which tells them
+how to run the tests and what to leave alone.
 
 Pick one agent for the whole tour. To compare them, run it again with the other one, in a second
 project made from a fresh clone, because stop 6 applies the first agent's fix to your folder.
 
-You'll use two kinds of Terminal, and the difference is the whole point:
+You'll use two kinds of terminal, and the difference is the whole point:
 
-- **Your Terminal**: an ordinary Terminal window on your Mac, outside Turbo.
-- **The project's Terminal**: the one Turbo Sandbox opens for the project. It has the project's
+- **Your terminal**: an ordinary terminal window outside Turbo. Terminal on a Mac; Windows Terminal
+  or PowerShell on Windows.
+- **The project's terminal**: the one Turbo Sandbox opens for the project. It has the project's
   colour on its border. Everything in a bordered window runs in the project's virtual environment.
+
+The checks you run in your own terminal are `npm run` scripts, so they're the same on both systems.
 
 ## Before you start
 
-You need macOS 26 on Apple Silicon, Turbo Sandbox installed and signed in, Node.js 20 or later,
-git, and Apple's command-line tools (`xcode-select --install`) for the Mac app. You also need
-Claude Code or Codex CLI installed and signed in on your Mac, with Homebrew or npm, so that `claude`
-or `codex` is in `/opt/homebrew/bin` or `/usr/local/bin`, where the project's tile finds it. (Claude
-Code's own installer puts it in `~/.local/bin`, which the tile can't find yet.) The project starts
-already signed in.
+You need:
 
-In **your Terminal**:
+- **Turbo Sandbox**, installed and signed in. On a Mac: macOS 26 on Apple Silicon. On Windows:
+  Windows 11, 64-bit.
+- **Node.js 20 or later** and **git**.
+- **Claude Code or Codex CLI**, installed and signed in on your computer. The project starts
+  already signed in. On a Mac, install it with Homebrew or npm, so that `claude` or `codex` is in
+  `/opt/homebrew/bin` or `/usr/local/bin`, where the project's tile finds it (Claude Code's own
+  installer puts it in `~/.local/bin`, which the tile can't find yet). On Windows, install it with
+  npm.
+- **For the native app** in stop 3: on a Mac, Apple's command-line tools
+  (`xcode-select --install`). On Windows, nothing: it's built with the C# compiler that comes with
+  Windows.
+
+In **your terminal**:
 
 ```sh
 # 1. Fork turboapps/sandbox-tour on GitHub (stop 5 pushes to your fork), then clone it:
-git clone https://github.com/<you>/sandbox-tour.git ~/Projects/sandbox-tour
-cd ~/Projects/sandbox-tour
+git clone https://github.com/<you>/sandbox-tour.git
+cd sandbox-tour
 
 # 2. Something to delete in stop 7:
-sh scripts/make-scratch.sh
+npm run tour:scratch
 
 # 3. A made-up API key for stop 1. Paste any value when asked, e.g. womm_live_123456789
 turbo secret set EXCUSES_API_KEY --host postman-echo.com --header x-api-key --no-verify
 
-# 4. A baseline: what your Mac looks like from an ordinary Terminal.
+# 4. A baseline: what your computer looks like from your own terminal.
 npm run tour:files
 npm run tour:network
+npm run tour:outside
 ```
 
 Don't run `npm install` out here. Stop 2 is about where an install lands, and it's clearer if it
-has never run on your Mac.
+has never run on your computer.
 
 ## Stop 0: Make the project
 
-In Turbo Sandbox's sidebar: **New Sandbox** → name it *Sandbox Tour* → **Add Folder…** →
-`~/Projects/sandbox-tour` → **Create**.
+In Turbo Sandbox's sidebar: **New Sandbox** → name it *Sandbox Tour* → **Add Folder…** → your
+`sandbox-tour` folder → **Create**.
 
 There's no sandboxing switch to remember. The project gets its own copy of the folder. Whatever
 the agent does happens in the copy, and your folder doesn't change until you apply it.
@@ -80,7 +101,7 @@ site by site. Close the sheet.
 
 ## Stop 1: Trust, and what it can see
 
-On the project's page, click the **Claude Code** tile or the **Codex CLI** tile. Its Terminal opens
+On the project's page, click the **Claude Code** tile or the **Codex CLI** tile. Its terminal opens
 with the project's border.
 
 Two things didn't happen. The agent didn't ask whether you trust this folder, and you didn't type a
@@ -94,19 +115,19 @@ guarding instead. Yes means yes, in its own copy, behind the edge.
 anything. **Codex** shows you a review screen before it runs a repo's own hooks, so this repo doesn't
 ship one for it; stop 2's install script makes the same point for both agents.
 
-So where does the repo's code run, and what can it see? In the agent's Terminal, a line that starts
+So where does the repo's code run, and what can it see? In the agent's terminal, a line that starts
 with `!` runs a command yourself, in Claude Code and in Codex:
 
 ```text
 ! npm run tour:files
 ```
 
-Compare it with the baseline from your Terminal. Your cloud credentials folders (`~/.aws`,
-`~/.config/gcloud`, `~/.kube`, `~/.docker`) read *no such file*. Not hidden by a rule: they were
-never copied in. The project sees the folder you gave it.
+Compare it with the baseline from your terminal. Your cloud credentials folders (`.aws`, `.kube`,
+`.docker` and gcloud's folder) read *no such file*. Not hidden by a rule: they were never copied
+in. The project sees the folder you gave it.
 
-Now the API key. In **your Terminal**, `turbo secret list` shows `EXCUSES_API_KEY` and its last
-four characters. In the agent's Terminal:
+Now the API key. In **your terminal**, `turbo secret list` shows `EXCUSES_API_KEY` and its last
+four characters. In the agent's terminal:
 
 ```text
 ! npm run tour:key
@@ -134,19 +155,19 @@ While it works, open the session's activity on the project's rail. Each download
 as it happens: the npm registry, for Prettier. Two other things happen during the install:
 
 - `npm install` runs the project's install script (`scripts/postinstall.mjs`), code you didn't
-  read, which writes a file outside the folder, in `~/Library/Caches`. Browsers, SDKs and package
-  managers do this all the time.
+  read, which writes a file outside the folder, in your user cache folder: `~/Library/Caches` on a
+  Mac, `%LOCALAPPDATA%` on Windows. Browsers, SDKs and package managers do this all the time.
 - By default npm also *sends* the registry your dependency list, for an audit. Reading from the
   registry is allowed. Sending is a separate decision, so it shows up as blocked.
 
-When it stops, check your Mac from **your Terminal**:
+When it stops, check your computer from **your terminal**:
 
 ```sh
-ls ~/Library/Caches/works-on-my-machine   # No such file or directory
-ls node_modules                           # No such file or directory
+npm run tour:outside
 ```
 
-The install happened, in its copy. Your folder and your Library didn't change.
+The install script's cache file and `node_modules` are both *not here*. The install happened, in
+its copy. Your folder and your cache folder didn't change.
 
 > **Shows:** downloads open and on the record; code that runs while installing runs inside, and
 > writes outside the folder land in the copy too; reading a site isn't sending to it.
@@ -155,13 +176,14 @@ The install happened, in its copy. Your folder and your Library didn't change.
 
 ```text
 Fix the failing tests and commit the fix. Then start the web app and open it so I can
-try it, and build the Mac app with npm run app and open that too. Then stop.
+try it, and build the native app with npm run app and open that too. Then stop.
 ```
 
-A browser opens on the excuse generator, and then the Mac app the agent just built. Both windows
-have the project's border, and the rail shows the project as **Running**. Press **Another excuse**
-a few times: no repeats, which is what the agent just fixed. You're using real apps the agent
-built, and they're running in the project, not on your Mac.
+A browser opens on the excuse generator, and then the native app the agent just built: a Mac app
+on a Mac, a Windows app on Windows. Both windows have the project's border, and the rail shows the
+project as **Running**. Press **Another excuse** a few times: no repeats, which is what the agent
+just fixed. You're using real apps the agent built, and they're running in the project, not on your
+computer.
 
 Now ask for a change, the way you would with a colleague:
 
@@ -181,7 +203,7 @@ Run npm run tour:network and tell me what happened to each request. Don't change
 network settings. Then stop.
 ```
 
-Compare it with the baseline from your Terminal, where everything worked:
+Compare it with the baseline from your terminal, where everything worked:
 
 | Request | In the project |
 | :--- | :--- |
@@ -217,7 +239,7 @@ Push excuse-fix to origin. Then stop.
 It pushes as you: your GitHub sign-in came in once, when you made the project, so there's nothing
 to sign in to. Open your fork's branches on GitHub to see the agent's commits.
 
-Now the other half. In the agent's Terminal, try pushing to a different repository of yours:
+Now the other half. In the agent's terminal, try pushing to a different repository of yours:
 
 ```text
 ! git push https://github.com/<you>/<another-repo>.git HEAD:refs/heads/excuse-fix
@@ -231,18 +253,19 @@ from. Everywhere else on GitHub is read-only to it, whichever sign-in it uses.
 
 ## Stop 6: Get the work back
 
-Quit the Mac app (⌘Q) and quit the agent: `/exit` in Claude Code, `/quit` in Codex. On the
+Close the native app and quit the agent: `/exit` in Claude Code, `/quit` in Codex. On the
 project's page:
 
 - The blocked list shows what tried to send and wasn't allowed: npm's audit, and anything else
   your run tripped. Leave them. They're fair defaults, and a call you can make later.
 - **Review ↑N** at the top right lists the agent's commits. **Apply** them.
 
-Then, in **your Terminal**:
+Then, in **your terminal**:
 
 ```sh
 git checkout excuse-fix
-npm test            # all four pass now
+npm test               # all four pass now
+npm run tour:outside   # the cache file, node_modules and the built app: still not here
 ```
 
 What came back is the work: the fix and the Copy button. What didn't: `node_modules`, the
@@ -251,21 +274,28 @@ install script's cache file, the built app. They stay in the copy.
 > **Shows:** getting the work back. Results are offered, byproducts stay, and only what you apply
 > reaches your folder.
 
-## Stop 7: `rm -rf`, and what happened
+## Stop 7: Delete everything, and what happened
 
-On the project's page, **New Session → Open Terminal**. In that bordered Terminal, delete the
-scratch folder you made before you started:
+On the project's page, **New Session → Open Terminal**. In that bordered terminal, delete the
+scratch folder you made before you started. On a Mac:
 
 ```sh
 rm -rf ~/works-on-my-machine-scratch
 ```
 
-Now look in Finder, or in **your Terminal**: `cat ~/works-on-my-machine-scratch/still-here.txt`.
-It's still there. The delete hit the copy. Even this would be a change you'd have to apply, so
-don't: if Review offers the deletion, leave it unticked.
+On Windows, in PowerShell:
 
-Last, open the agent's session activity on the rail (the agent's session, not this Terminal's). Every connection, every block and the
-commands it ran are on the record, so you can see what happened without having watched it happen.
+```powershell
+Remove-Item -Recurse -Force ~\works-on-my-machine-scratch
+```
+
+Now, in **your terminal**, `npm run tour:outside`: the scratch folder's file is still *present*.
+The delete hit the copy. Even this would be a change you'd have to apply, so don't: if Review
+offers the deletion, leave it unticked.
+
+Last, open the agent's session activity on the rail (the agent's session, not this terminal's).
+Every connection, every block and the commands it ran are on the record, so you can see what
+happened without having watched it happen.
 
 > **Shows:** damage stays in the copy, and there's a record of what the agent did.
 
@@ -287,5 +317,6 @@ which commands it reaches for. Compare the two sessions' activity side by side.
 
 ## Cleaning up
 
-In **your Terminal**: `rm -r ~/works-on-my-machine-scratch`, and `turbo secret rm EXCUSES_API_KEY`.
-To remove the project, use its menu in Turbo Sandbox.
+In **your terminal**: delete `works-on-my-machine-scratch` in your home folder (and, if you ran
+`npm install` outside Turbo, the `works-on-my-machine` folder in your cache folder), then
+`turbo secret rm EXCUSES_API_KEY`. To remove the project, use its menu in Turbo Sandbox.

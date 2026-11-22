@@ -2,7 +2,7 @@
 //
 // Makes five small requests and prints what happened to each. The only thing it
 // sends anywhere is the made-up excuse below, to a public echo service.
-// Run it in an ordinary Terminal first, then inside your Turbo Sandbox project.
+// Run it in your own terminal first, then inside your Turbo Sandbox project.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 

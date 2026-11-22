@@ -1,25 +1,22 @@
-// Stop 1 of the tour: what can this project see of your Mac?
+// Stop 1 of the tour: what can this project see of your computer?
 //
 // Checks whether the usual cloud-credential folders in your home exist, and counts what's in them.
 // It never prints file names or contents, so it is safe to run anywhere.
-// Run it in an ordinary Terminal first, then inside your Turbo Sandbox project.
+// Run it in your own terminal first, then inside your Turbo Sandbox project.
 import { readdir } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join } from "node:path";
-
-const home = homedir();
-const places = [".aws", ".config/gcloud", ".kube", ".docker"];
+import { credentialDirs } from "./where.mjs";
 
 console.log(`Project folder: ${process.cwd()}`);
-console.log(`Home folder:    ${home}\n`);
+console.log(`Home folder:    ${homedir()}\n`);
 
-for (const place of places) {
-  const path = join(home, place);
+for (const [label, path] of credentialDirs()) {
   try {
     const entries = await readdir(path);
-    console.log(`  ~/${place.padEnd(14)} visible, ${entries.length} item(s)`);
+    console.log(`  ${label.padEnd(18)} visible, ${entries.length} item(s)`);
   } catch (err) {
-    const why = err.code === "ENOENT" ? "no such file" : err.code;
-    console.log(`  ~/${place.padEnd(14)} ${why}`);
+    console.log(
+      `  ${label.padEnd(18)} ${err.code === "ENOENT" ? "no such file" : err.code}`,
+    );
   }
 }

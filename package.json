@@ -11,9 +11,11 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
-    "app": "sh desktop/make-app.sh",
+    "app": "node scripts/build-app.mjs",
     "format": "prettier --write src test scripts public server.mjs",
     "postinstall": "node scripts/postinstall.mjs",
+    "tour:scratch": "node scripts/make-scratch.mjs",
+    "tour:outside": "node scripts/outside.mjs",
     "tour:files": "node scripts/peek.mjs",
     "tour:network": "node scripts/network-check.mjs",
     "tour:key": "node scripts/whoami-key.mjs"
