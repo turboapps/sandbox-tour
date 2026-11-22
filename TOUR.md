@@ -1,9 +1,8 @@
 <!--
 Source of record: this repo (clone it beside content, at ~/Projects/GitHub/sandbox-tour). Private
 since 2026-11-21; make it public after the release-build run. The walkthrough post is in
-codesystems/content, blog/src/posts/2026-11-21-a-guided-tour-of-turbo-sandbox.md, and tells the
-same story without the steps: prompts and commands live only here. Change the post only when
-the story or a screenshot changes. Stops follow the Full Stack demo's acts
+codesystems/content, blog/src/posts/2026-11-21-a-guided-tour-of-turbo-sandbox.md, and carries the
+same steps, shorter: the prompts and commands there must match these. Change both together. Stops follow the Full Stack demo's acts
 (content: specs/in-progress/agent-sandbox/strategy/demo-script.md, Story 2).
 GUEST RUNS, 2026-11-21, shared guest VM, macOS 26.6.2.
 Run 1 (26.11.2775.122): a project made with the CLI over ssh, no sign-in, checks typed in a plain
