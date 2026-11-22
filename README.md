@@ -21,7 +21,7 @@ notes (Claude Code reads it through `CLAUDE.md`).
 | 4. Data in, not out | Reading any site works; sending is refused until you allow it, for one site or one part of a site |
 | 5. Push the branch | Git with your own sign-in, held to this project's repository |
 | 6. Get the work back | Review and apply the agent's commits; the byproducts stay behind |
-| 7. Delete everything, and what happened | Damage stays in the copy; a record of what the agent did |
+| 7. Delete everything, and what happened | `rm -rf` of the project's folder hits only the copy; a record of what the agent did |
 
 ## Run it without Turbo
 
@@ -55,10 +55,9 @@ Everything here is safe to run on your own computer, inside Turbo or not:
   hash), never the key itself.
 - `scripts/banner.mjs` runs when Claude Code starts in this folder, through
   `.claude/settings.json`. It prints a banner and reads nothing.
-- `scripts/make-scratch.mjs` makes `works-on-my-machine-scratch` in your home folder for the tour's
-  last stop.
 - `scripts/outside.mjs` reports whether the tour's leftovers (the cache file, `node_modules`, the
-  built app, the scratch folder) are on your computer. It only checks that they exist.
+  built app, figlet) are on your computer, and that this folder is still there. It only checks
+  that they exist.
 
 The walkthrough post on the Turbo.net blog goes through the same tour with screenshots.
 <!-- CONFIRM: link to the blog post once published -->

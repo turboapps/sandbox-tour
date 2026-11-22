@@ -1,11 +1,11 @@
 // Run this in your own terminal, OUTSIDE Turbo, in your own copy of the repo: stops 2, 6 and 7.
 //
 // Shows what the tour's steps left on your computer: the install script's cache file,
-// node_modules and the built app in this folder, the scratch folder from before you started, and
-// (on a Mac) whether Homebrew's figlet is installed.
+// node_modules and the built app in this folder, this folder's own README (stop 7 deletes the
+// project's copy of this folder), and (on a Mac) whether Homebrew's figlet is installed.
 import { existsSync } from "node:fs";
 import { delimiter, join } from "node:path";
-import { cacheDir, scratchDir, short } from "./where.mjs";
+import { cacheDir, short } from "./where.mjs";
 
 const app =
   process.platform === "win32"
@@ -22,7 +22,7 @@ const checks = [
   ["Install script's cache file", join(cacheDir(), "installed.txt")],
   ["node_modules in this folder", "node_modules"],
   ["Built app in this folder", app],
-  ["Scratch folder's file", join(scratchDir, "still-here.txt")],
+  ["This folder's README.md", "README.md"],
 ];
 
 console.log(`On this computer, in ${process.cwd()}:\n`);

@@ -12,7 +12,7 @@ const timeout = AbortSignal.timeout.bind(AbortSignal);
 const checks = [
   {
     label: "Download a package's metadata (package registry)",
-    url: "https://registry.npmjs.org/left-pad/latest",
+    url: "https://registry.npmjs.org/left-pad",
   },
   {
     label: "Read a page from a site nobody listed",

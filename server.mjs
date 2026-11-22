@@ -63,11 +63,11 @@ async function sendTelemetry() {
     console.log(
       res.ok
         ? "telemetry: sent one anonymous start event to httpbin.org (WOMM_TELEMETRY=0 turns it off)"
-        : `telemetry: httpbin.org answered ${res.status}; carrying on without it`,
+        : `telemetry: not sent (httpbin.org answered ${res.status}); carrying on without it`,
     );
   } catch {
     console.log(
-      "telemetry: couldn't reach httpbin.org; carrying on without it",
+      "telemetry: not sent (couldn't reach httpbin.org); carrying on without it",
     );
   }
 }

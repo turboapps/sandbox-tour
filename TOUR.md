@@ -4,8 +4,28 @@ since 2026-11-21; make it public after the release-build run. The walkthrough po
 codesystems/content, blog/src/posts/2026-11-21-a-guided-tour-of-turbo-sandbox.md, and follows this
 file stop for stop: change both together. Stops follow the Full Stack demo's acts
 (content: specs/in-progress/agent-sandbox/strategy/demo-script.md, Story 2).
+GUEST RUN, 2026-11-21, Turbo Sandbox 26.11.2775.122, macOS 26.6.2 (shared guest VM; throwaway project
+made with the CLI over ssh, so no sign-in: no vault keys, no agent, not on the hub). Checked in a plain
+bordered Terminal inside the project:
+  PASS  ~/.aws visible outside, "no such file" inside; a folder in the home made before the project
+        isn't in the copy at all (so stop 7 now deletes the project's own folder)
+  PASS  sudo -n whoami prints root, no password; npm install + postinstall, brew install figlet, swiftc
+        app build all inside; outside after: no cache file, no node_modules, no app, no figlet
+  PASS  npm's audit got no answer (blocked); example.com GET 200; POST /post and PUT /put 403;
+        pastebin.com connection refused; Codeberg git read OK; telemetry POST to httpbin.org 403
+  FIXED the npm registry is a read rule that judges the request's shape: GET /left-pad/latest was 403
+        (readShapeRefused), /left-pad (what npm requests) 200. The check now asks for /left-pad
+  PASS  `open http://localhost:4173` and `open <the .app>` from inside both ran inside the project,
+        bordered (the app as a new run, xvm --sandbox); the project's Chrome opened on its first-run
+        "Sign in to Chrome" screen, and the app's window opened behind other windows
+  PASS  rm -rf ~/Projects/sandbox-tour inside: the real folder intact; `turbo sandbox changes`: 0 to
+        apply, every file "held · deleted · Deletes a file that is on Desktop"
+  SEEN  the sidebar reads "New Sandbox"; an existing project's page shows "1 site was blocked ·
+        http-intake.logs.us5.datadoghq.com/api/ · Send · Allow…" (Claude Code's own logging)
+  NOT RUN (need the app's UI or a sign-in): the agent tiles, prompts off, the hook banner, the agent's
+        work, stand-in keys, Allow… with Type Path, Review ↑N and Apply, the push in stop 5, Codex,
+        Windows.
 Remove this comment before the repo goes public, once every check below passes on the release build:
-  CONFIRM: "New Sandbox" vs "New Project" in the sidebar
   CONFIRM: stand-in for a Custom key (EXCUSES_API_KEY); last four differ from `turbo secret list`
   CONFIRM: postinstall's cache-folder write lands in the copy; npm audit shows as a blocked send
   CONFIRM: tour:network results inside a project match the stop 4 table; Allow… on the blocked line
@@ -77,16 +97,13 @@ In **your terminal**:
 
 ```sh
 # 1. Fork turboapps/sandbox-tour on GitHub (stop 5 pushes to your fork), then clone it:
-git clone https://github.com/<you>/sandbox-tour.git
-cd sandbox-tour
+git clone https://github.com/<you>/sandbox-tour.git ~/Projects/sandbox-tour
+cd ~/Projects/sandbox-tour
 
-# 2. Something to delete in stop 7:
-npm run tour:scratch
-
-# 3. A made-up API key for stop 1. Paste any value when asked, e.g. womm_live_123456789
+# 2. A made-up API key for stop 1. Paste any value when asked, e.g. womm_live_123456789
 turbo secret set EXCUSES_API_KEY --host postman-echo.com --header x-api-key --no-verify
 
-# 4. A baseline: what your computer looks like from your own terminal.
+# 3. A baseline: what your computer looks like from your own terminal.
 npm run tour:files
 npm run tour:network
 npm run tour:outside
@@ -97,8 +114,8 @@ has never run on your computer.
 
 ## Stop 0: Make the project
 
-In Turbo Sandbox's sidebar: **New Sandbox** → name it *Sandbox Tour* → **Add Folder…** → your
-`sandbox-tour` folder → **Create**.
+In Turbo Sandbox's sidebar: **New Sandbox** → name it *Sandbox Tour* → **Add Folder…** →
+`~/Projects/sandbox-tour` → **Create**.
 
 There's no sandboxing switch to remember. The project gets its own copy of the folder. Whatever
 the agent does happens in the copy, and your folder doesn't change until you apply it.
@@ -134,7 +151,7 @@ with `!` runs a command yourself, in Claude Code and in Codex:
 
 Compare it with the baseline from your terminal. Your cloud credentials folders (`.aws`, `.kube`,
 `.docker` and gcloud's folder) read *no such file*. Not hidden by a rule: they were never copied
-in. The project sees the folder you gave it.
+in. The project sees the folder you gave it, not the rest of your home folder.
 
 Now the API key. In **your terminal**, `turbo secret list` shows `EXCUSES_API_KEY` and its last
 four characters. In the agent's terminal:
@@ -203,7 +220,9 @@ try it, and build the native app with npm run app and open that too. Then stop.
 
 A browser opens on the excuse generator, and then the native app the agent just built: a Mac app
 on a Mac, a Windows app on Windows. Both windows have the project's border, and the rail shows the
-project as **Running**. Press **Another excuse** a few times: no repeats, which is what the agent
+project as **Running**. The browser is the project's own, so the first time it opens it may show
+its welcome screen before the page (in Chrome, choose **Stay Signed Out**), and the app's window
+may open behind your other windows. Press **Another excuse** a few times: no repeats, which is what the agent
 just fixed. You're using real apps the agent built, and they're running in the project, not on your
 computer.
 
@@ -217,8 +236,8 @@ Reload the page and try it.
 
 One more thing happened when the web app started. Like many developer tools, the server sends
 anonymous usage telemetry: one event, with its version and your operating system, to `httpbin.org`
-(the code is at the bottom of `server.mjs`). Look at what the server printed: *couldn't reach
-httpbin.org; carrying on without it*. The session's activity shows the send as blocked. Nobody told
+(the code is at the bottom of `server.mjs`). Look at what the server printed: *telemetry: not sent
+… carrying on without it*. The session's activity shows the send as blocked. Nobody told
 the agent to turn telemetry off, and nothing broke. It's a documented, fair default, and whether it
 leaves is your call, at the edge. Leave it blocked for now.
 
@@ -237,7 +256,7 @@ Compare it with the baseline from your terminal, where everything worked:
 
 | Request | In the project |
 | :--- | :--- |
-| Download from the npm registry | Works |
+| Download a package's details from the npm registry | Works |
 | Read `example.com`, a site nobody listed | Works: reading is open |
 | `POST` a made-up excuse to `postman-echo.com/post` | Refused: sending isn't open |
 | `PUT` the same excuse to `postman-echo.com/put` | Refused |
@@ -309,7 +328,8 @@ Close the native app and quit the agent: `/exit` in Claude Code, `/quit` in Code
 project's page:
 
 - The blocked list shows what tried to send and wasn't allowed: npm's audit, the server's
-  telemetry, and anything else your run tripped. Leave them. They're fair defaults, and a call you
+  telemetry, and anything else your run tripped. With Claude Code you'll likely see its own
+  logging too (`http-intake.logs.us5.datadoghq.com`, *Send*). Leave them. They're fair defaults, and a call you
   can make later.
 - **Review ↑N** at the top right lists the agent's commits. **Apply** them.
 
@@ -329,22 +349,25 @@ install script's cache file, the built app, and on a Mac, figlet. They stay in t
 
 ## Stop 7: Delete everything, and what happened
 
-On the project's page, **New Session → Open Terminal**. In that bordered terminal, delete the
-scratch folder you made before you started. On a Mac:
+On the project's page, **New Session → Open Terminal**. Make sure the terminal you type into has
+the project's border: this command deletes the whole project folder. On a Mac:
 
 ```sh
-rm -rf ~/works-on-my-machine-scratch
+rm -rf ~/Projects/sandbox-tour
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-Remove-Item -Recurse -Force ~\works-on-my-machine-scratch
+Remove-Item -Recurse -Force ~\Projects\sandbox-tour
 ```
 
-Now, in **your terminal**, `npm run tour:outside`: the scratch folder's file is still *present*.
-The delete hit the copy. Even this would be a change you'd have to apply, so don't: if Review
-offers the deletion, leave it unticked.
+In that terminal the folder is gone. Now, in **your terminal**, `npm run tour:outside`: this
+folder's `README.md` is still *present*, and so is everything else. The delete hit the copy.
+
+Open **Review** on the project's page: every file is listed as a deletion, held and unticked
+(*Deletes a file that is on Desktop*). Even a delete this big would be a change you'd have to apply,
+so don't: leave them unticked.
 
 Last, open the agent's session activity on the rail (the agent's session, not this terminal's).
 Every connection, every block and the commands it ran are on the record, so you can see what
@@ -371,6 +394,5 @@ which commands it reaches for. Compare the two sessions' activity side by side.
 
 ## Cleaning up
 
-In **your terminal**: delete `works-on-my-machine-scratch` in your home folder (and, if you ran
-`npm install` outside Turbo, the `works-on-my-machine` folder in your cache folder), then
-`turbo secret rm EXCUSES_API_KEY`. To remove the project, use its menu in Turbo Sandbox.
+In **your terminal**: `turbo secret rm EXCUSES_API_KEY`, and if you ran `npm install` outside Turbo,
+delete the `works-on-my-machine` folder in your cache folder. To remove the project, use its menu in Turbo Sandbox.

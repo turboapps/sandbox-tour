@@ -18,9 +18,6 @@ export function cacheDir() {
   );
 }
 
-/** The folder scripts/make-scratch.mjs makes for the tour's last stop. */
-export const scratchDir = join(home, "works-on-my-machine-scratch");
-
 /** The usual cloud-credential folders, as [label, path]. */
 export function credentialDirs() {
   const gcloud =
