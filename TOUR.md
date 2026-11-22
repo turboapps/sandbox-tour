@@ -29,7 +29,8 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
   BUG   stop 3 (2775.125): `open "desktop/out/Works On My Machine.app"` from the Claude Code tile's
         terminal fails, LaunchServices error -54 (it worked from a plain bordered Terminal on .122).
         The agent ran the binary directly instead; that window was bordered
-  SEEN  the project's Chrome shows "You are using an unsupported command-line flag: --no-sandbox"
+        ROUTED 2026-11-22 to the client 2 session (fixes and first build come back there)
+  SEEN  the project's Chrome shows "You are using an unsupported command-line flag: --no-sandbox" (sent with the bugs)
   PASS  stop 4: POST and PUT to postman-echo.com 403; pastebin "Connection blocked" with no Allow;
         Codeberg read ok. Allow… dialog: "Allow postman-echo.com", Can Download and Send, Type All |
         Path, Resource, Application Any Application
@@ -38,11 +39,13 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         POST /anything/excuses/share 200, POST to another path 403, the telemetry (same site) 403.
         Path doesn't limit the verb (PUT under the path 200). After that Allow, the page marks the
         telemetry line "httpbin.org/anything/ · Allowed", though it's still refused
-  SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags
+        ROUTED 2026-11-22 to the client 2 session (both bugs; fixes and first build come back there)
+  SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags (sent with the bugs)
   BUG   stop 6 (2775.125): Review ↑2 → "Apply 2 commits to your sandbox-tour folder?" → Apply 2
         commits fails: "Nothing was applied. The project storage operation failed." (twice; log:
         managedSandbox.promote.sandboxToHost io: Operation not permitted). `turbo sandbox promote
         --commits` over ssh: "Your sandbox catalog cannot be read"; list and changes still worked
+        ROUTED 2026-11-22 to the client 2 session (fixes and first build come back there)
   NOT RUN stop 5 (no push from the shared guest), stop 7 on this build (passed on .122: real folder
         intact, every file a held deletion), stand-in keys, Codex past stop 1, Windows
 Remove this comment before the repo goes public, once every check below passes on the release build:
