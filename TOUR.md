@@ -1,5 +1,7 @@
 <!--
-Source: content/demos/fixtures/sandbox-tour (published as turboapps/sandbox-tour). Walkthrough post:
+Source of record: content/demos/fixtures/sandbox-tour. Copy changes to github.com/turboapps/sandbox-tour
+(created private 2026-11-21; make it public after the release-build run). package-lock.json is force-added
+here, as the root .gitignore ignores lockfiles. Walkthrough post:
 blog/src/posts/2026-11-21-a-guided-tour-of-turbo-sandbox.md. Stops follow the Full Stack demo's acts.
 Remove this comment before the repo goes public, once every check below passes on the release build:
   CONFIRM: "New Sandbox" vs "New Project" in the sidebar
