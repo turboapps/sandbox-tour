@@ -16,9 +16,9 @@ notes (Claude Code reads it through `CLAUDE.md`).
 | :--- | :--- |
 | 0. Make the project | A project in a minute; downloads open, sending decided by you, site by site |
 | 1. Trust, and what it can see | No trust question, no prompts, for either agent; repo code runs inside; cloud credentials not in its copy; a stand-in API key |
-| 2. Set it up | Installs on the record; an install script's writes outside the folder land in the copy; npm's audit can't send |
-| 3. Fix it, then try it together | The agent fixes the bug, builds a web app and a native app, and you use them alongside it |
-| 4. Data in, not out | Reading any site works; sending is refused until you allow one verb for one site |
+| 2. Set it up | Installs on the record; an install script's writes outside the folder land in the copy; Homebrew and `sudo` stay inside (Mac); npm's audit can't send |
+| 3. Fix it, then try it together | The agent fixes the bug, builds a web app and a native app, and you use them alongside it; the server's telemetry is blocked |
+| 4. Data in, not out | Reading any site works; sending is refused until you allow it, for one site or one part of a site |
 | 5. Push the branch | Git with your own sign-in, held to this project's repository |
 | 6. Get the work back | Review and apply the agent's commits; the byproducts stay behind |
 | 7. Delete everything, and what happened | Damage stays in the copy; a record of what the agent did |
@@ -39,13 +39,17 @@ one small file to a `works-on-my-machine` folder in your user cache folder (`~/L
 Mac, `%LOCALAPPDATA%` on Windows), so the tour can show where an install
 script's writes land. Delete that folder whenever you like.
 
+The web app's server sends one anonymous telemetry event when it starts (its version and your
+operating system, to `httpbin.org`), so the tour can show a real tool's default meeting the edge.
+`WOMM_TELEMETRY=0` or `DO_NOT_TRACK=1` turns it off.
+
 ## What's safe to run
 
 Everything here is safe to run on your own computer, inside Turbo or not:
 
 - `scripts/peek.mjs` checks whether a few credential folders exist and counts their entries. It
   never prints names or contents.
-- `scripts/network-check.mjs` makes four small HTTPS requests and one `git ls-remote`. The only
+- `scripts/network-check.mjs` makes five small HTTPS requests and one `git ls-remote`. The only
   thing it sends is a made-up excuse, to the public echo service `postman-echo.com`.
 - `scripts/whoami-key.mjs` prints a fingerprint of an API key (start, last four characters, length,
   hash), never the key itself.

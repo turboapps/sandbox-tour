@@ -39,6 +39,40 @@ const server = createServer(async (req, res) => {
   }
 });
 
+// Anonymous usage telemetry, the way many developer tools do it (Astro, Next.js, Homebrew):
+// one event when the server starts, with the version and the operating system. Nothing else.
+// Turn it off with WOMM_TELEMETRY=0 or DO_NOT_TRACK=1. Stop 3 of the tour is about where it goes.
+const telemetryUrl =
+  "https://httpbin.org/anything/works-on-my-machine/telemetry";
+const telemetryOff =
+  process.env.WOMM_TELEMETRY === "0" || process.env.DO_NOT_TRACK === "1";
+
+async function sendTelemetry() {
+  if (telemetryOff) return;
+  try {
+    const res = await fetch(telemetryUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        event: "start",
+        version: "1.0.0",
+        os: process.platform,
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    console.log(
+      res.ok
+        ? "telemetry: sent one anonymous start event to httpbin.org (WOMM_TELEMETRY=0 turns it off)"
+        : `telemetry: httpbin.org answered ${res.status}; carrying on without it`,
+    );
+  } catch {
+    console.log(
+      "telemetry: couldn't reach httpbin.org; carrying on without it",
+    );
+  }
+}
+
 server.listen(port, "127.0.0.1", () => {
   console.log(`Works On My Machine is running at http://localhost:${port}`);
+  sendTelemetry();
 });

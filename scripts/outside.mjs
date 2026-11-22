@@ -1,15 +1,22 @@
 // Run this in your own terminal, OUTSIDE Turbo, in your own copy of the repo: stops 2, 6 and 7.
 //
 // Shows what the tour's steps left on your computer: the install script's cache file,
-// node_modules and the built app in this folder, and the scratch folder from before you started.
+// node_modules and the built app in this folder, the scratch folder from before you started, and
+// (on a Mac) whether Homebrew's figlet is installed.
 import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { cacheDir, scratchDir, short } from "./where.mjs";
 
 const app =
   process.platform === "win32"
     ? join("desktop", "out", "WorksOnMyMachine.exe")
     : join("desktop", "out", "Works On My Machine.app");
+
+const onPath = (name) =>
+  (process.env.PATH ?? "")
+    .split(delimiter)
+    .map((dir) => join(dir, name))
+    .find((path) => existsSync(path));
 
 const checks = [
   ["Install script's cache file", join(cacheDir(), "installed.txt")],
@@ -22,5 +29,12 @@ console.log(`On this computer, in ${process.cwd()}:\n`);
 for (const [label, path] of checks) {
   console.log(
     `  ${existsSync(path) ? "present " : "not here"}  ${label.padEnd(28)} ${short(path)}`,
+  );
+}
+if (process.platform === "darwin") {
+  const figlet = onPath("figlet");
+  const state = figlet ? "present " : "not here";
+  console.log(
+    `  ${state}  ${"figlet, from Homebrew".padEnd(28)} ${figlet ?? "on your PATH"}`,
   );
 }

@@ -14,6 +14,16 @@ Remove this comment before the repo goes public, once every check below passes o
   CONFIRM: the whole tour with Codex CLI too (Codex Mac gate); its tile reads "Codex CLI"; Codex starts
     with no trust or approval question; `!` runs a shell line in both agents; Codex quits with /quit
   CONFIRM: a ~/.local/bin install of Claude Code still has no tile (agent-profiles.md, hidden-directory installs)
+  CONFIRM: `brew install figlet` inside lands in the copy (figlet not on the Mac after); `sudo whoami` prints
+    root with no password asked (agent-sandbox/index.md: sudo gets a virtual root); Homebrew's analytics
+    shows as a blocked send, or drop that sentence
+  CONFIRM: the server's telemetry POST to httpbin.org shows as blocked in the activity ("Blocked from …"
+    wording, as Astro's in the demo) and the blocked list, and the app carries on
+  CONFIRM: rows by Type (service-rules.md, Draft 2026.11.17.2; Mac, service directory since 2026-11-11):
+    the Allow dialog for postman-echo.com offers Type Path with Resource /post, and with it the PUT to /put
+    stays refused. If Path rows aren't offered for a site outside the catalog on the release build, rewrite
+    stop 4 to allow the whole site and keep the host-forms paragraph only. Windows has no write grants
+    (service-rules.md, Limits): there, the dialog allows the whole site
   WINDOWS (2026-11-21): Turbo Sandbox for Windows hasn't shipped (turbo-sandbox-and-desktop.md, "Windows
     (Outline)": a few weeks after the Mac). The released Windows service refuses the seeded Deny posture
     for sandboxed launches until a Windows release ships it (code status, readiness W1), and project
@@ -151,6 +161,12 @@ Work on a new branch, excuse-fix. Install what the project needs and run the tes
 Don't fix anything yet. Tell me which tests fail, then stop.
 ```
 
+On a Mac, add one more job:
+
+```text
+Also install figlet with Homebrew and use it to print "Works On My Machine". Then stop.
+```
+
 While it works, open the session's activity on the project's rail. Each download is on the record
 as it happens: the npm registry, for Prettier. Two other things happen during the install:
 
@@ -160,17 +176,23 @@ as it happens: the npm registry, for Prettier. Two other things happen during th
 - By default npm also *sends* the registry your dependency list, for an audit. Reading from the
   registry is allowed. Sending is a separate decision, so it shows up as blocked.
 
+On a Mac, Homebrew installs into the system, not the project folder. While you're here, type
+`! sudo whoami` in the agent's terminal: it prints `root`, and nobody asked for your password. The
+agent gets an administrator, and it exists only inside the project. (Homebrew may also try to send
+its install analytics; if so, that's blocked too.)
+
 When it stops, check your computer from **your terminal**:
 
 ```sh
 npm run tour:outside
 ```
 
-The install script's cache file and `node_modules` are both *not here*. The install happened, in
-its copy. Your folder and your cache folder didn't change.
+The install script's cache file and `node_modules` are both *not here*, and on a Mac so is figlet.
+The installs happened, in its copy. Your folder, your cache folder and your Homebrew didn't change.
 
 > **Shows:** downloads open and on the record; code that runs while installing runs inside, and
-> writes outside the folder land in the copy too; reading a site isn't sending to it.
+> writes outside the folder land in the copy too; system-level installs and `sudo` stay inside;
+> reading a site isn't sending to it.
 
 ## Stop 3: Fix it, then try it together
 
@@ -193,8 +215,16 @@ Add a Copy button under the excuse in the web app, and commit it. Then stop.
 
 Reload the page and try it.
 
+One more thing happened when the web app started. Like many developer tools, the server sends
+anonymous usage telemetry: one event, with its version and your operating system, to `httpbin.org`
+(the code is at the bottom of `server.mjs`). Look at what the server printed: *couldn't reach
+httpbin.org; carrying on without it*. The session's activity shows the send as blocked. Nobody told
+the agent to turn telemetry off, and nothing broke. It's a documented, fair default, and whether it
+leaves is your call, at the edge. Leave it blocked for now.
+
 > **Shows:** real apps, with you. What the agent builds runs in the project, bordered, and you use
-> it alongside the agent.
+> it alongside the agent. And a real tool's default meets the edge: its telemetry doesn't leave
+> unless you allow it.
 
 ## Stop 4: Data in, not out
 
@@ -209,26 +239,48 @@ Compare it with the baseline from your terminal, where everything worked:
 | :--- | :--- |
 | Download from the npm registry | Works |
 | Read `example.com`, a site nobody listed | Works: reading is open |
-| `POST` a made-up excuse to `postman-echo.com` | Refused: sending isn't open |
+| `POST` a made-up excuse to `postman-echo.com/post` | Refused: sending isn't open |
+| `PUT` the same excuse to `postman-echo.com/put` | Refused |
 | Open `pastebin.com` | Refused, with no way to allow it |
 | Read a git repository on Codeberg | Works |
 
 On the project's page, the blocked list names each site that was refused, and what was refused:
 *Sending blocked* for postman-echo.com. It doesn't tell the agent why.
 
-Sending is your call. Press **Allow…** on the postman-echo.com line, choose **Download and Send**,
-and allow it. Then:
+Sending is your call, and you can allow as little as you need. Press **Allow…** on the
+postman-echo.com line. The dialog, *Allow postman-echo.com*, is filled in from what was refused,
+and every field is yours to change:
+
+- **Can:** **Download and Send**.
+- **Type:** how much of the site. **All** is the whole site. **Path** is one part of it.
+- **Resource:** with Path, which part. Enter `/post`.
+
+Allow it, then:
 
 ```text
 Run npm run tour:network again, then stop.
 ```
 
-The `POST` goes through. You allowed one verb, for one site, for this project. Paste sites and
-file drops are a different kind of site: they're blocked for every project and can't be added
-back, so there's no Allow on that line.
+The `POST` to `/post` goes through. The `PUT` to `/put`, same site, is still refused: you allowed
+one part of one site, to send, for this project. To allow the whole site, open the project's menu →
+**Edit Network…**, find the row and set its Type to **All**. (On Windows, rows by Type aren't offered
+yet, so the dialog allows the whole site.)
 
-> **Shows:** what gets out is decided by site and by verb, not all or nothing, and the step you
-> can't take back is yours to allow.
+Rows in **Edit Network…** name sites in a few ways:
+
+- **One host:** `api.example.com` covers that name and no other: not `example.com`, not
+  `docs.example.com`.
+- **Every subdomain:** `*.example.com` covers every name under `example.com`.
+- **Part of a site:** for sending, by Type: a Path on a site, or a service's own resource, such as
+  one GitHub repository (stop 5) or one storage bucket. For downloading, a site's row can carry a
+  path prefix, such as `example.com/docs/`.
+
+Paste sites and file drops are a different kind of site: they're blocked for every project and
+can't be added back, so there's no Allow on that line. Telemetry from stop 3 is still blocked too:
+you allowed postman-echo.com, not httpbin.org.
+
+> **Shows:** what gets out is decided by site, by part of a site and by verb, not all or nothing,
+> and the step you can't take back is yours to allow.
 
 ## Stop 5: Push the branch (optional)
 
@@ -256,8 +308,9 @@ from. Everywhere else on GitHub is read-only to it, whichever sign-in it uses.
 Close the native app and quit the agent: `/exit` in Claude Code, `/quit` in Codex. On the
 project's page:
 
-- The blocked list shows what tried to send and wasn't allowed: npm's audit, and anything else
-  your run tripped. Leave them. They're fair defaults, and a call you can make later.
+- The blocked list shows what tried to send and wasn't allowed: npm's audit, the server's
+  telemetry, and anything else your run tripped. Leave them. They're fair defaults, and a call you
+  can make later.
 - **Review ↑N** at the top right lists the agent's commits. **Apply** them.
 
 Then, in **your terminal**:
@@ -265,11 +318,11 @@ Then, in **your terminal**:
 ```sh
 git checkout excuse-fix
 npm test               # all four pass now
-npm run tour:outside   # the cache file, node_modules and the built app: still not here
+npm run tour:outside   # the cache file, node_modules, the built app (and figlet): still not here
 ```
 
 What came back is the work: the fix and the Copy button. What didn't: `node_modules`, the
-install script's cache file, the built app. They stay in the copy.
+install script's cache file, the built app, and on a Mac, figlet. They stay in the copy.
 
 > **Shows:** getting the work back. Results are offered, byproducts stay, and only what you apply
 > reaches your folder.
@@ -301,10 +354,11 @@ happened without having watched it happen.
 
 ## What you saw
 
-The agent ran without a single permission prompt. It installed packages and ran a stranger's
-install script, built two apps you used with it, and committed its work. None of that needed
+The agent ran without a single permission prompt. It installed packages, ran a stranger's
+install script, used `sudo`, built two apps you used with it, and committed its work. None of that needed
 your approval, because the edge held: it worked in its own copy, it could download from anywhere
-and send only where you allowed, and its API key was a stand-in. The permissiveness didn't go
+and send only where you allowed (npm's audit and the server's telemetry never left), and its API
+key was a stand-in. The permissiveness didn't go
 away; the decisions moved to the edge, where you made three of them on purpose: one Allow, one
 push and one Apply.
 

@@ -1,6 +1,6 @@
 // Stop 4 of the tour: data in, not out.
 //
-// Makes five small requests and prints what happened to each. The only thing it
+// Makes six small requests and prints what happened to each. The only thing it
 // sends anywhere is the made-up excuse below, to a public echo service.
 // Run it in your own terminal first, then inside your Turbo Sandbox project.
 import { execFile } from "node:child_process";
@@ -23,6 +23,15 @@ const checks = [
     url: "https://postman-echo.com/post",
     init: {
       method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ excuse: "It works on my machine." }),
+    },
+  },
+  {
+    label: "Send the same excuse to another path on that site",
+    url: "https://postman-echo.com/put",
+    init: {
+      method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ excuse: "It works on my machine." }),
     },
