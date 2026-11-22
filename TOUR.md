@@ -1,8 +1,9 @@
 <!--
-Source of record: content/demos/fixtures/sandbox-tour. Copy changes to github.com/turboapps/sandbox-tour
-(created private 2026-11-21; make it public after the release-build run). package-lock.json is force-added
-here, as the root .gitignore ignores lockfiles. Walkthrough post:
-blog/src/posts/2026-11-21-a-guided-tour-of-turbo-sandbox.md. Stops follow the Full Stack demo's acts.
+Source of record: this repo (clone it beside content, at ~/Projects/GitHub/sandbox-tour). Private
+since 2026-11-21; make it public after the release-build run. The walkthrough post is in
+codesystems/content, blog/src/posts/2026-11-21-a-guided-tour-of-turbo-sandbox.md, and follows this
+file stop for stop: change both together. Stops follow the Full Stack demo's acts
+(content: specs/in-progress/agent-sandbox/strategy/demo-script.md, Story 2).
 Remove this comment before the repo goes public, once every check below passes on the release build:
   CONFIRM: "New Sandbox" vs "New Project" in the sidebar
   CONFIRM: stand-in for a Custom key (EXCUSES_API_KEY); last four differ from `turbo secret list`
