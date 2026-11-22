@@ -1,0 +1,24 @@
+{
+  "name": "works-on-my-machine",
+  "version": "1.0.0",
+  "description": "A tiny excuse generator, and a guided tour of Turbo Sandbox.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "app": "sh desktop/make-app.sh",
+    "format": "prettier --write src test scripts public server.mjs",
+    "postinstall": "node scripts/postinstall.mjs",
+    "tour:files": "node scripts/peek.mjs",
+    "tour:network": "node scripts/network-check.mjs",
+    "tour:key": "node scripts/whoami-key.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  }
+}
