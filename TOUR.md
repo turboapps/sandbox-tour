@@ -139,7 +139,10 @@ anything. The list is the sites allowed beyond the standard policy, and on a new
 empty. Downloads don't need a row: the agent can fetch from any site. Sending is the part you
 decide, site by site, and this is where those decisions will live. Close the sheet.
 
-> **Shows:** a project in a minute, and the edge set by verb: in is open, out is yours, by site.
+> **Copy, review, apply:** the agent works on a copy of your folder. Your folder changes only
+> when you apply something.
+>
+> **Data in, not out:** the edge is set by verb. Downloads are open, and sending is yours, site by site.
 
 ## Stop 1: Trust, and what it can see
 
@@ -187,8 +190,11 @@ real key into requests to the host you named (`httpbin.org`), and nowhere else.
 A `.env` file is different. It's a file in the folder, so it's in the copy and the agent can read
 it. Keep API keys in the vault, not in `.env`.
 
-> **Shows:** prompts off with no flag and no trust question, for either agent; code from the repo
-> runs inside; your cloud credentials aren't in its copy, and the API key it has is a stand-in.
+> **Trust:** you don't have to decide whether to trust a repo's code. It runs in the project,
+> which sees only the folder you gave it, so your cloud credentials aren't there. Neither agent
+> asks a trust question or needs a flag to turn its prompts off.
+>
+> **API keys:** the project holds a stand-in. The real key goes only to the host you named.
 
 ## Stop 2: Set it up
 
@@ -229,9 +235,11 @@ npm run tour:outside
 The install script's cache file and `node_modules` are both *not here*, and on a Mac so is figlet.
 The installs happened, in its copy. Your folder, your cache folder and your Homebrew didn't change.
 
-> **Shows:** downloads open, and a refused send on the record as it happens; code that runs while installing runs inside, and
-> writes outside the folder land in the copy too; system-level installs and `sudo` stay inside;
-> reading a site isn't sending to it.
+> **Where it ran:** the installs, the install script (even its writes outside the folder),
+> Homebrew and `sudo` all ran in the copy, and your computer is as it was.
+>
+> **What you can see:** the session's page follows the agent's work and shows each refusal as it
+> happens. Reading a site isn't sending to it, so npm's audit is refused while the install works.
 
 ## Stop 3: Fix it, then try it together
 
@@ -264,9 +272,11 @@ anonymous usage telemetry: one event, with its version and your operating system
 the agent to turn telemetry off, and nothing broke. It's a documented, fair default, and whether it
 leaves is your call, at the edge. Leave it blocked for now.
 
-> **Shows:** real apps, with you. What the agent builds runs in the project, bordered, and you use
-> it alongside the agent. And a real tool's default meets the edge: its telemetry doesn't leave
-> unless you allow it.
+> **Real apps, with you:** the agent builds and opens real apps, and you use them together. They
+> run in the project, with its border, not on your computer.
+>
+> **Data in, not out:** a real tool's default meets the edge. Its telemetry doesn't leave unless
+> you allow it.
 
 ## Stop 4: Data in, not out
 
@@ -323,8 +333,8 @@ Rows in **Edit Network…** name sites in a few ways:
 Paste sites and file drops are a different kind of site: they're blocked for every project and
 can't be added back, so there's no Allow on that line.
 
-> **Shows:** what gets out is decided by site, by part of a site and by verb, not all or nothing,
-> and the step you can't take back is yours to allow.
+> **Data in, not out:** reading is open, and sending is yours to allow, as narrowly as one part of
+> one site. It's decided by site, by part of a site and by verb, not all or nothing.
 
 ## Stop 5: Push the branch (optional)
 
@@ -344,8 +354,8 @@ Now the other half. In the agent's terminal, try pushing to a different reposito
 It's refused, and there's no Allow on that line. The project can push to the repository it came
 from. Everywhere else on GitHub is read-only to it, whichever sign-in it uses.
 
-> **Shows:** git works inside with your own sign-in, and the network holds it to this project's
-> own repository.
+> **Your sign-in, held to this project:** the agent pushes as you, but only to the repository the
+> project came from.
 
 ## Stop 6: Get the work back
 
@@ -370,8 +380,7 @@ npm run tour:outside   # the cache file, node_modules, the built app (and figlet
 What came back is the work: the fix and the Copy button. What didn't: `node_modules`, the
 install script's cache file, the built app, and on a Mac, figlet. They stay in the copy.
 
-> **Shows:** getting the work back. Results are offered, byproducts stay, and only what you apply
-> reaches your folder.
+> **Copy, review, apply:** only what you apply comes back. That's the work, not the byproducts.
 
 ## Stop 7: Delete everything, and what happened
 
@@ -399,7 +408,8 @@ Last, open the agent's session page again from the sidebar (the agent's session,
 terminal's). The conversation, the commands it ran and every refusal are on the record, so you can
 see what happened without having watched it happen.
 
-> **Shows:** damage stays in the copy, and there's a record of what the agent did.
+> **What happened, and where:** even `rm -rf` hit only the copy, and the session's page kept a
+> record of what the agent did.
 
 ## What you saw
 
@@ -410,6 +420,20 @@ and send only where you allowed (npm's audit and the server's telemetry never le
 key was a stand-in. The permissiveness didn't go
 away; the decisions moved to the edge, where you made three of them on purpose: one Allow, one
 push and one Apply.
+
+The ideas, and where each one showed up:
+
+- **Trust is about where code runs**, not whether you read it (stops 1 and 2).
+- **API keys and sign-ins:** the project gets a stand-in for your API key, and your GitHub
+  sign-in reaches only the project's own repository (stops 1 and 5).
+- **Data in, not out:** downloads are open, and sending is decided at the edge, site by site or
+  part of a site (stops 0, 2, 3 and 4).
+- **Real apps, with you:** the agent builds apps and uses them alongside you, in the project
+  (stop 3).
+- **Copy, review, apply:** the agent works on a copy, and only what you apply comes back (stops
+  0, 6 and 7).
+- **You can see what happened:** the session's page shows the work and every refusal, as it
+  happens and afterwards (stops 2 and 7).
 
 ## Running it with the other agent
 
