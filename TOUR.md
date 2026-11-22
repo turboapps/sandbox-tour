@@ -41,7 +41,8 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         telemetry line "httpbin.org/anything/ · Allowed", though it's still refused
         FIXED 2026-11-22: a Path matches itself (/post passes /post, /post/, /post/x, not /postage), vm-mac
         8a97b61c9; a line reads Allowed only when the grant covers it, client 7623407cc. Both on origin.
-        Not in 2775.129; first guest build 2775.130 or later (CI: Build: Mac #1409). Guest check owed there
+        Not in 2775.129 or 2775.130: first in a cut built from client origin/master at or after 909ef5f8f
+        and vm-mac origin/main at or after 8a97b61c9 (CI: Build: Mac #1409). Guest check owed there
   SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags (fixed, client 332ad09dc, on origin)
   BUG   stop 6 (2775.125): Review ↑2 → "Apply 2 commits to your sandbox-tour folder?" → Apply 2
         commits fails: "Nothing was applied. The project storage operation failed." (twice; log:
@@ -50,7 +51,7 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         FIXED in 2775.129 (guest-proven by the fix session): the file worker's profile left out a folder
         missing when it started, and the folder was re-cloned at the same path between runs. vm-mac
         9f927a4ce (on origin), client 2b526a928 (CLI message, local master). Empty tmp_objdir
-        leftover fixed in vm-mac e8f6a2797, rides 2775.130. Before .129: after re-cloning at the same
+        leftover fixed in vm-mac e8f6a2797, not in 2775.130. Before .129: after re-cloning at the same
         path, import any other folder once before Apply
   NOT RUN stop 5 (no push from the shared guest), stop 7 on this build (passed on .122: real folder
         intact, every file a held deletion), stand-in keys, Codex past stop 1, Windows
