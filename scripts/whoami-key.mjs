@@ -1,4 +1,4 @@
-// Stop 1 of the tour: which API key does this project see?
+// The tour's "Start the agent": which API key does this project see?
 //
 // Prints a short fingerprint of an API key from the environment: its start, its last four
 // characters, its length and a hash. Never the key itself.

@@ -7,21 +7,21 @@ Windows PC with its permission prompts off, inside a virtual environment of its 
 <!-- CONFIRM: screenshot of the bordered web app and native app, side by side; Windows: see TOUR.md's header -->
 
 The app is small on purpose: a web page, a native app (SwiftUI on a Mac, WinForms on Windows), one bug, and four tests (two of them
-fail until the bug is fixed). The interesting part is [`TOUR.md`](TOUR.md): eight stops, about 30
-minutes, each one a short prompt for Claude Code or Codex CLI followed by a look at what happened.
+fail until the bug is fixed). The interesting part is [`TOUR.md`](TOUR.md): eight sections, about 30
+minutes, each a short prompt for Claude Code or Codex CLI followed by a look at what happened.
 The prompts are the same for both agents and both systems, and [`AGENTS.md`](AGENTS.md) gives them the same project
 notes (Claude Code reads it through `CLAUDE.md`).
 
-| Stop | What you'll see |
+| Section | What you'll see |
 | :--- | :--- |
-| 0. Make the project | A project in a minute; downloads open, sending decided by you, site by site |
-| 1. Trust, and what it can see | No trust question, no prompts, for either agent; repo code runs inside; cloud credentials not in its copy; a stand-in API key |
-| 2. Set it up | Installs on the record; an install script's writes outside the folder land in the copy; Homebrew and `sudo` stay inside (Mac); npm's audit can't send |
-| 3. Fix it, then try it together | The agent fixes the bug, builds a web app and a native app, and you use them alongside it; the server's telemetry is blocked |
-| 4. Data in, not out | Reading any site works; sending is refused until you allow it, for one site or one part of a site |
-| 5. Push the branch | Git with your own sign-in, held to this project's repository |
-| 6. Get the work back | Review and apply the agent's commits; the byproducts stay behind |
-| 7. Delete everything, and what happened | `rm -rf` of the project's folder hits only the copy; a record of what the agent did |
+| Make a project | A project in a minute; downloads open, sending decided by you, site by site |
+| Start the agent | No trust question, no prompts, for either agent; repo code runs inside; cloud credentials not in its copy; a stand-in API key |
+| Install the project | Installs on the record; an install script's writes outside the folder land in the copy; Homebrew and `sudo` stay inside (Mac); npm's audit can't send |
+| Fix the bug and try the apps | The agent fixes the bug, builds a web app and a native app, and you use them alongside it; the server's telemetry is blocked |
+| Allow one part of one site | Reading any site works; sending is refused until you allow it, for one site or one part of a site |
+| Push the branch | Git with your own sign-in, held to this project's repository |
+| Apply the work | Review and apply the agent's commits; the byproducts stay behind |
+| Delete the folder | `rm -rf` of the project's folder hits only the copy; a record of what the agent did |
 
 ## Run it without Turbo
 

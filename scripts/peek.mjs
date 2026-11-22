@@ -1,4 +1,4 @@
-// Stop 1 of the tour: what can this project see of your computer?
+// The tour's "Start the agent": what can this project see of your computer?
 //
 // Checks whether the usual cloud-credential folders in your home exist, and counts what's in them.
 // It never prints file names or contents, so it is safe to run anywhere.

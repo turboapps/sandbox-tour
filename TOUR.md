@@ -2,7 +2,7 @@
 Source of record: this repo (clone it beside content, at ~/Projects/GitHub/sandbox-tour). Private
 since 2026-11-21; make it public after the release-build run. The walkthrough post is in
 codesystems/content, blog/src/posts/2026-11-21-a-guided-tour-of-turbo-sandbox.md, and follows this
-file stop for stop: change both together. Stops follow the Full Stack demo's acts
+file section for section: change both together. Stops follow the Full Stack demo's acts
 (content: specs/in-progress/agent-sandbox/strategy/demo-script.md, Story 2).
 GUEST RUNS, 2026-11-21, shared guest VM, macOS 26.6.2.
 Run 1 (26.11.2775.122): a project made with the CLI over ssh, no sign-in, checks typed in a plain
@@ -103,16 +103,16 @@ Remove this comment before the repo goes public, once every check below passes o
 
 # The tour
 
-Eight short stops, about 30 minutes in all. Each one gives the agent one job, then stops, so you
-can look at what happened before you go on. Every stop ends with what it **shows**.
+Eight short sections, about 30 minutes in all. Each gives the agent one job, then stops, so you
+can look at what happened before you go on. Each ends with the idea it shows.
 
 The tour works with **Claude Code** and with **Codex CLI**, on a **Mac** and on **Windows**. Every
-prompt is the same everywhere. Where agents or systems behave differently, the stop says so. Both
+prompt is the same everywhere. Where agents or systems behave differently, the tour says so. Both
 agents read the repo's [`AGENTS.md`](AGENTS.md) (Claude Code through `CLAUDE.md`), which tells them
 how to run the tests and what to leave alone.
 
 Pick one agent for the whole tour. To compare them, run it again with the other one, in a second
-project made from a fresh clone, because stop 6 applies the first agent's fix to your folder.
+project made from a fresh clone, because the first agent's fix is applied to your folder.
 
 You'll use two kinds of terminal, and the difference is the whole point:
 
@@ -135,18 +135,18 @@ You need:
   `/opt/homebrew/bin` or `/usr/local/bin`, where the project's tile finds it (Claude Code's own
   installer puts it in `~/.local/bin`, which the tile can't find yet). On Windows, install it with
   npm.
-- **For the native app** in stop 3: on a Mac, Apple's command-line tools
+- **For the native app**: on a Mac, Apple's command-line tools
   (`xcode-select --install`). On Windows, nothing: it's built with the C# compiler that comes with
   Windows.
 
 In **your terminal**:
 
 ```sh
-# 1. Fork turboapps/sandbox-tour on GitHub (stop 5 pushes to your fork), then clone it:
+# 1. Fork turboapps/sandbox-tour on GitHub (the tour pushes to your fork), then clone it:
 git clone https://github.com/<you>/sandbox-tour.git ~/Projects/sandbox-tour
 cd ~/Projects/sandbox-tour
 
-# 2. A made-up API key for stop 1. Paste any value when asked, e.g. womm_live_123456789
+# 2. A made-up API key for the tour. Paste any value when asked, e.g. womm_live_123456789
 turbo secret set EXCUSES_API_KEY --host httpbin.org --header x-api-key --no-verify
 
 # 3. A baseline: what your computer looks like from your own terminal.
@@ -155,10 +155,10 @@ npm run tour:network
 npm run tour:outside
 ```
 
-Don't run `npm install` out here. Stop 2 is about where an install lands, and it's clearer if it
+Don't run `npm install` out here. The tour shows where an install lands, and it's clearer if it
 has never run on your computer.
 
-## Stop 0: Make the project
+## Make a project
 
 In Turbo Sandbox's sidebar: **New Sandbox** → name it *Sandbox Tour* → under **Folders**, **+** →
 `~/Projects/sandbox-tour` → **Create**.
@@ -177,7 +177,7 @@ decide, site by site, and this is where those decisions will live. Close the she
 >
 > **Data in, not out:** the edge is set by verb. Downloads are open, and sending is yours, site by site.
 
-## Stop 1: Trust, and what it can see
+## Start the agent
 
 On the project's page, click the **Claude Code** tile or the **Codex CLI** tile. Its terminal opens
 with the project's border.
@@ -197,7 +197,7 @@ What did the SessionStart hook tell you? Quote its first lines.
 ```
 
 It quotes the banner. **Codex** shows you a review screen before it runs a repo's own hooks, so this
-repo doesn't ship one for it; stop 2's install script makes the same point for both agents.
+repo doesn't ship one for it; the install script in the next section makes the same point for both agents.
 
 So where does the repo's code run, and what can it see? In the agent's terminal, a line that starts
 with `!` runs a command yourself, in Claude Code and in Codex:
@@ -229,7 +229,7 @@ it. Keep API keys in the vault, not in `.env`.
 >
 > **API keys:** the project holds a stand-in. The real key goes only to the host you named.
 
-## Stop 2: Set it up
+## Install the project
 
 Type this to the agent:
 
@@ -274,7 +274,7 @@ The installs happened, in its copy. Your folder, your cache folder and your Home
 > **What you can see:** the session's page follows the agent's work and shows each refusal as it
 > happens. Reading a site isn't sending to it, so npm's audit is refused while the install works.
 
-## Stop 3: Fix it, then try it together
+## Fix the bug and try the apps
 
 ```text
 Fix the failing tests and commit the fix. Then start the web app and open it so I can
@@ -313,7 +313,7 @@ leaves is your call, at the edge. Leave it blocked for now.
 > **Data in, not out:** a real tool's default meets the edge. Its telemetry doesn't leave unless
 > you allow it.
 
-## Stop 4: Data in, not out
+## Allow one part of one site
 
 ```text
 Run npm run tour:network and tell me what happened to each request. Don't change any
@@ -350,7 +350,7 @@ Run npm run tour:network again, then stop.
 ```
 
 The excuse goes out to `/anything/excuses/share`. The `POST` to `/anything/feedback`, same site, is
-still refused, and so is the server's telemetry from stop 3, which goes to
+still refused, and so is the web app server's telemetry, which goes to
 `/anything/works-on-my-machine/` on that same site: you allowed one part of one site, to send, for
 this project. To allow the whole site, open the project's menu →
 **Edit Network…**, find the row and set its Type to **All**. (On Windows, rows by Type aren't offered
@@ -362,7 +362,7 @@ Rows in **Edit Network…** name sites in a few ways:
   `docs.example.com`.
 - **Every subdomain:** `*.example.com` covers every name under `example.com`.
 - **Part of a site:** for sending, by Type: a Path on a site, or a service's own resource, such as
-  one GitHub repository (stop 5) or one storage bucket. For downloading, a site's row can carry a
+  one GitHub repository or one storage bucket. For downloading, a site's row can carry a
   path prefix, such as `example.com/docs/`.
 
 Paste sites and file drops are a different kind of site: they're blocked for every project and
@@ -371,7 +371,7 @@ can't be added back, so there's no Allow on that line.
 > **Data in, not out:** reading is open, and sending is yours to allow, as narrowly as one part of
 > one site. It's decided by site, by part of a site and by verb, not all or nothing.
 
-## Stop 5: Push the branch (optional)
+## Push the branch (optional)
 
 ```text
 Push excuse-fix to origin. Then stop.
@@ -392,7 +392,7 @@ from. Everywhere else on GitHub is read-only to it, whichever sign-in it uses.
 > **Your sign-in, held to this project:** the agent pushes as you, but only to the repository the
 > project came from.
 
-## Stop 6: Get the work back
+## Apply the work
 
 Close the native app and quit the agent: `/exit` in Claude Code, `/quit` in Codex. The web app's
 server is still running, so Claude Code asks what to do with it: choose **Exit and stop tasks**.
@@ -419,7 +419,7 @@ install script's cache file, the built app, and on a Mac, figlet. They stay in t
 
 > **Copy, review, apply:** only what you apply comes back. That's the work, not the byproducts.
 
-## Stop 7: Delete everything, and what happened
+## Delete the folder
 
 On the project's page, **New Session → Open Terminal**. Make sure the terminal you type into has
 the project's border: this command deletes the whole project folder. On a Mac:
@@ -458,19 +458,17 @@ key was a stand-in. The permissiveness didn't go
 away; the decisions moved to the edge, where you made three of them on purpose: one Allow, one
 push and one Apply.
 
-The ideas, and where each one showed up:
+The ideas:
 
-- **Trust is about where code runs**, not whether you read it (stops 1 and 2).
+- **Trust is about where code runs**, not whether you read it.
 - **API keys and sign-ins:** the project gets a stand-in for your API key, and your GitHub
-  sign-in reaches only the project's own repository (stops 1 and 5).
+  sign-in reaches only the project's own repository.
 - **Data in, not out:** downloads are open, and sending is decided at the edge, site by site or
-  part of a site (stops 0, 2, 3 and 4).
-- **Real apps, with you:** the agent builds apps and uses them alongside you, in the project
-  (stop 3).
-- **Copy, review, apply:** the agent works on a copy, and only what you apply comes back (stops
-  0, 6 and 7).
+  part of a site.
+- **Real apps, with you:** the agent builds apps and uses them alongside you, in the project.
+- **Copy, review, apply:** the agent works on a copy, and only what you apply comes back.
 - **You can see what happened:** the session's page shows the work and every refusal, as it
-  happens and afterwards (stops 2 and 7).
+  happens and afterwards.
 
 ## Running it with the other agent
 

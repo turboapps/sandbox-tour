@@ -1,7 +1,8 @@
-// Run this in your own terminal, OUTSIDE Turbo, in your own copy of the repo: stops 2, 6 and 7.
+// Run this in your own terminal, OUTSIDE Turbo, in your own copy of the repo,
+// after installing, applying and deleting.
 //
 // Shows what the tour's steps left on your computer: the install script's cache file,
-// node_modules and the built app in this folder, this folder's own README (stop 7 deletes the
+// node_modules and the built app in this folder, this folder's own README (the tour deletes the
 // project's copy of this folder), and (on a Mac) whether Homebrew's figlet is installed.
 import { existsSync } from "node:fs";
 import { delimiter, join } from "node:path";

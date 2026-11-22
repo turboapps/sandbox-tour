@@ -1,4 +1,4 @@
-// Stop 4 of the tour: data in, not out.
+// The tour's "Allow one part of one site": data in, not out.
 //
 // Makes six small requests and prints what happened to each. The only thing it
 // sends anywhere is the made-up excuse below, to httpbin.org, a public service

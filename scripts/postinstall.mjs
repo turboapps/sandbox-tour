@@ -2,7 +2,7 @@
 //
 // It writes one small file outside the project, in your user cache folder, the way browsers,
 // SDKs and package managers do (~/Library/Caches on a Mac, %LOCALAPPDATA% on Windows).
-// Stop 2 of the tour checks where it landed. `npm run tour:outside` shows whether it's there.
+// The tour's "Install the project" checks where it landed. `npm run tour:outside` shows whether it's there.
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheDir, short } from "./where.mjs";
