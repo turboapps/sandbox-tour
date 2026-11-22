@@ -39,9 +39,9 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
         POST /anything/excuses/share 200, POST to another path 403, the telemetry (same site) 403.
         Path doesn't limit the verb (PUT under the path 200). After that Allow, the page marks the
         telemetry line "httpbin.org/anything/ · Allowed", though it's still refused
-        FIXED IN COMMITS 2026-11-22, not pushed, no build yet: a Path matches itself (/post passes /post,
-        /post/, /post/x, not /postage; vm-mac 8a97b61c9, client d1db13ff4); a line reads Allowed only when
-        the grant covers it (client d1db13ff4). Guest check owed on the first cut after the push
+        FIXED 2026-11-22: a Path matches itself (/post passes /post, /post/, /post/x, not /postage), vm-mac
+        8a97b61c9 pushed; a line reads Allowed only when the grant covers it, client commit not pushed yet.
+        Guest check owed on the first cut that carries both
   SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags (fixed in commit client 3b8f2db03, not pushed)
   BUG   stop 6 (2775.125): Review ↑2 → "Apply 2 commits to your sandbox-tour folder?" → Apply 2
         commits fails: "Nothing was applied. The project storage operation failed." (twice; log:
