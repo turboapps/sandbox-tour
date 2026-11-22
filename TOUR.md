@@ -39,12 +39,18 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
   BUG   stop 4: Resource "/post" is saved as "/post/", a prefix: POST /post and /post/ stay 403,
         /post/x gets through. So the check moved to httpbin.org: with Path /anything/excuses/,
         POST /anything/excuses/share 200, POST to another path 403, the telemetry (same site) 403.
-        Path doesn't limit the verb (PUT under the path 200). After that Allow, the page marks the
+        Path allows POST, PUT and PATCH under it (DELETE stays refused, seen on .131). After that Allow, the page marks the
         telemetry line "httpbin.org/anything/ · Allowed", though it's still refused
         FIXED 2026-11-22: a Path matches itself (/post passes /post, /post/, /post/x, not /postage), vm-mac
         8a97b61c9; a line reads Allowed only when the grant covers it, client 7623407cc. Both on origin.
         Not in 2775.129 or 2775.130: first in a cut built from client origin/master at or after 909ef5f8f
-        and vm-mac origin/main at or after 8a97b61c9 (CI: Build: Mac #1409). Guest check owed there
+        and vm-mac origin/main at or after 8a97b61c9 (CI: Build: Mac #1409).
+  PASS  stop 4 on 2775.131 (2026-11-22, UI-driven by the fix session): before Allow both httpbin POSTs 403,
+        pastebin "pastebin.com · Connect" with no Allow; Path /anything/excuses/ then lets POST
+        /anything/excuses, /excuses/ and /excuses/share through (PUT, PATCH too); /anything/excusesx,
+        /anything/feedback, DELETE and the telemetry stay 403; httpbin.org/anything/ offers Allow… again,
+        not "Allowed"; each later refusal is its own line with no Allow (widen in Edit Network…);
+        a new "httpbin.org · Connect" line appeared, no Allow. `!` lines read as typed
   SEEN  the session page shows `!` lines as raw <bash-input> / <bash-stdout> tags (fixed, client 332ad09dc, on origin)
   BUG   stop 6 (2775.125): Review ↑2 → "Apply 2 commits to your sandbox-tour folder?" → Apply 2
         commits fails: "Nothing was applied. The project storage operation failed." (twice; log:
@@ -308,7 +314,7 @@ Compare it with the baseline from your terminal, where everything worked:
 | Read a git repository on Codeberg | Works |
 
 On the agent's session page, each refusal is listed by site and by what was refused: *Send* for
-httpbin.org, *Connection* for pastebin.com. It doesn't tell the agent why.
+httpbin.org, *Connect* for pastebin.com. It doesn't tell the agent why.
 
 Sending is your call, and you can allow as little as you need. Press **Allow…** on the httpbin.org
 line. The dialog, *Allow httpbin.org*, starts from what was refused, and every field is yours to
