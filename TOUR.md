@@ -29,7 +29,9 @@ plus the Codex CLI tile for stop 1. No vault key was set (that's a Keychain step
   BUG   stop 3 (2775.125): `open "desktop/out/Works On My Machine.app"` from the Claude Code tile's
         terminal fails, LaunchServices error -54 (it worked from a plain bordered Terminal on .122).
         The agent ran the binary directly instead; that window was bordered
-        ROUTED 2026-11-22 to the client 2 session (fixes and first build come back there)
+        FIXED in 2775.130 (guest-proven from the tile): the build outran Claude Code's Bash timeout, the
+        first open came before the bundle existed (rightly refused), and the broker's cached Bundle(path:)
+        refused the later one. vm-mac 02ecd1c2a + dcdb12fbe and client 9d47b5665 (gate), push waits on Kenji
   SEEN  the project's Chrome shows "You are using an unsupported command-line flag: --no-sandbox" (not a bug fix: needs a Chrome setting in Turbo Sandbox's policy, Kenji's call)
   PASS  stop 4: POST and PUT to postman-echo.com 403; pastebin "Connection blocked" with no Allow;
         Codeberg read ok. Allow… dialog: "Allow postman-echo.com", Can Download and Send, Type All |
@@ -252,11 +254,13 @@ The installs happened, in its copy. Your folder, your cache folder and your Home
 
 ```text
 Fix the failing tests and commit the fix. Then start the web app and open it so I can
-try it, and build the native app with npm run app and open that too. Then stop.
+try it, and build the native app with npm run app, wait for the build to finish, and open that
+too. Then stop.
 ```
 
 A browser opens on the excuse generator, and then the native app the agent just built: a Mac app
-on a Mac, a Windows app on Windows. Both windows have the project's border, and the rail shows the
+on a Mac, a Windows app on Windows. The build takes a minute or two; if the agent tries to open the
+app before it's built, that first try fails because there's nothing to open yet, and the next one works. Both windows have the project's border, and the rail shows the
 project as **Running**. The browser is the project's own, so the first time it opens it may show
 its welcome screen before the page (in Chrome, choose **Stay Signed Out**), and the app's window
 may open behind your other windows. Press **Another excuse** a few times: no repeats, which is what the agent
