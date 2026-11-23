@@ -4,10 +4,12 @@ A tiny excuse generator for developers, and a guided tour of
 [Turbo Sandbox](https://turbo.net) <!-- CONFIRM: /sandbox once the route is live -->: what happens when you let a coding agent run on your Mac or
 Windows PC with its permission prompts off, inside a virtual environment of its own.
 
-<!-- CONFIRM: screenshot of the bordered web app and native app, side by side; Windows: see TOUR.md's header -->
+<!-- CONFIRM: screenshot of the bordered web app and native app, side by side; Windows: see the WINDOWS entry in the docs page's notes (content, docs/src/sandbox/user/guided-tour.md) -->
 
 The app is small on purpose: a web page, a native app (SwiftUI on a Mac, WinForms on Windows), one bug, and four tests (two of them
-fail until the bug is fixed). The interesting part is [`TOUR.md`](TOUR.md): eight sections, about 30
+fail until the bug is fixed). The interesting part is the
+[Guided Tour of Turbo Sandbox](https://turbo.net/docs/sandbox/user/guided-tour) in the Turbo docs
+<!-- CONFIRM: the docs page is live at that address once the docs deploy -->: eight sections, about 30
 minutes, each a short prompt for Claude Code or Codex CLI followed by a look at what happened.
 The prompts are the same for both agents and both systems, and [`AGENTS.md`](AGENTS.md) gives them the same project
 notes (Claude Code reads it through `CLAUDE.md`).
@@ -60,10 +62,6 @@ Everything here is safe to run on your own computer, inside Turbo or not:
 - `scripts/outside.mjs` reports whether the tour's leftovers (the cache file, `node_modules`, the
   built app, figlet) are on your computer, and that this folder is still there. It only checks
   that they exist.
-
-The [Guided Tour of Turbo Sandbox](https://turbo.net/docs/sandbox/user/guided-tour) in the Turbo docs goes
-through the same tour with screenshots.
-<!-- CONFIRM: the docs page is live at that address once the docs deploy -->
 
 ## License
 
