@@ -61,8 +61,9 @@ Everything here is safe to run on your own computer, inside Turbo or not:
   built app, figlet) are on your computer, and that this folder is still there. It only checks
   that they exist.
 
-The walkthrough post on the Turbo.net blog goes through the same tour with screenshots.
-<!-- CONFIRM: link to the blog post once published -->
+The [Guided Tour of Turbo Sandbox](https://turbo.net/docs/sandbox/user/guided-tour) in the Turbo docs goes
+through the same tour with screenshots.
+<!-- CONFIRM: the docs page is live at that address once the docs deploy -->
 
 ## License
 
