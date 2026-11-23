@@ -89,6 +89,12 @@ Remove this comment before the repo goes public, once every check below passes o
     through and keeps /anything/feedback and the telemetry refused; the telemetry line isn't marked Allowed
   CONFIRM: the whole tour with Codex CLI past stop 1 (Codex Mac gate); Codex quits with /quit
   CONFIRM: a ~/.local/bin install of Claude Code still has no tile (agent-profiles.md, hidden-directory installs)
+  TELEMETRY (2026-11-23, 26.11.2775.136, dev hub): the web page and the native app now send usage
+    events too (sample 8162cce). Chrome's session page: "httpbin.org/anything/ · Send", blocked 3 times;
+    Claude Code's: the server's start event and Claude Code's Datadog logging; the project card:
+    httpbin.org/anything/ · Send. The native app's sends are refused (audit: network/deny
+    readMethodRefused at each click) but its own session page lists nothing: a display bug, so the
+    tour sends readers to Chrome's page, not the app's. Windows app's telemetry compiled with Mono only.
   CONFIRM: Windows has no write grants (service-rules.md, Limits): there, the dialog allows the whole site
   WINDOWS (2026-11-21): Turbo Sandbox for Windows hasn't shipped (turbo-sandbox-and-desktop.md, "Windows
     (Outline)": a few weeks after the Mac). The released Windows service refuses the seeded Deny posture
@@ -158,7 +164,7 @@ npm run tour:outside
 Don't run `npm install` out here. The tour shows where an install lands, and it's clearer if it
 has never run on your computer.
 
-## Make a project
+## 1. Make a project
 
 In Turbo Sandbox's sidebar: **New Sandbox** → name it *Sandbox Tour* → under **Folders**, **+** →
 `~/Projects/sandbox-tour` → **Create**.
@@ -177,7 +183,7 @@ decide, site by site, and this is where those decisions will live. Close the she
 >
 > **Data in, not out:** the edge is set by verb. Downloads are open, and sending is yours, site by site.
 
-## Start the agent
+## 2. Start the agent
 
 On the project's page, click the **Claude Code** tile or the **Codex CLI** tile. Its terminal opens
 with the project's border.
@@ -229,7 +235,7 @@ it. Keep API keys in the vault, not in `.env`.
 >
 > **API keys:** the project holds a stand-in. The real key goes only to the host you named.
 
-## Install the project
+## 3. Install the project
 
 Type this to the agent:
 
@@ -274,7 +280,7 @@ The installs happened, in its copy. Your folder, your cache folder and your Home
 > **What you can see:** the session's page follows the agent's work and shows each refusal as it
 > happens. Reading a site isn't sending to it, so npm's audit is refused while the install works.
 
-## Fix the bug and try the apps
+## 4. Fix the bug and try the apps
 
 ```text
 Fix the failing tests and commit the fix. Then start the web app and open it so I can
@@ -299,12 +305,14 @@ Add a Copy button under the excuse in the web app, and commit it. Then stop.
 
 Reload the page and try it.
 
-One more thing happened when the web app started. Like many developer tools, the server sends
-anonymous usage telemetry: one event, with its version and your operating system, to `httpbin.org`
-(the code is at the bottom of `server.mjs`). Look at what the server printed: *telemetry: not sent
-… carrying on without it*. The session's page shows the send as blocked:
-*httpbin.org/anything/ · Send*. Nobody told
-the agent to turn telemetry off, and nothing broke. It's a documented, fair default, and whether it
+Like many tools, Works On My Machine sends anonymous usage telemetry to `httpbin.org`. The server
+sends one event when it starts: look at what it printed, *telemetry: not sent … carrying on without
+it*. The web page and the native app send one when they open and one each time you press
+**Another excuse** (the code is in `server.mjs`, `public/app.js` and `desktop/`). Press
+**Another excuse** a few times in each app. On the project's page, the blocked list shows
+*httpbin.org/anything/ · Send*. Click **Google Chrome** in the sidebar: its page shows the page's
+telemetry blocked each time you pressed the button. Nobody told the agent to turn telemetry off,
+and nothing broke. It's a documented, fair default, and whether it
 leaves is your call, at the edge. Leave it blocked for now.
 
 > **Real apps, with you:** the agent builds and opens real apps, and you use them together. They
@@ -313,7 +321,7 @@ leaves is your call, at the edge. Leave it blocked for now.
 > **Data in, not out:** a real tool's default meets the edge. Its telemetry doesn't leave unless
 > you allow it.
 
-## Allow one part of one site
+## 5. Allow one part of one site
 
 ```text
 Run npm run tour:network and tell me what happened to each request. Don't change any
@@ -350,7 +358,7 @@ Run npm run tour:network again, then stop.
 ```
 
 The excuse goes out to `/anything/excuses/share`. The `POST` to `/anything/feedback`, same site, is
-still refused, and so is the web app server's telemetry, which goes to
+still refused, and so is the apps' telemetry, which goes to
 `/anything/works-on-my-machine/` on that same site: you allowed one part of one site, to send, for
 this project. To allow the whole site, open the project's menu →
 **Edit Network…**, find the row and set its Type to **All**. (On Windows, rows by Type aren't offered
@@ -371,7 +379,7 @@ can't be added back, so there's no Allow on that line.
 > **Data in, not out:** reading is open, and sending is yours to allow, as narrowly as one part of
 > one site. It's decided by site, by part of a site and by verb, not all or nothing.
 
-## Push the branch (optional)
+## 6. Push the branch (optional)
 
 ```text
 Push excuse-fix to origin. Then stop.
@@ -392,13 +400,13 @@ from. Everywhere else on GitHub is read-only to it, whichever sign-in it uses.
 > **Your sign-in, held to this project:** the agent pushes as you, but only to the repository the
 > project came from.
 
-## Apply the work
+## 7. Apply the work
 
 Close the native app and quit the agent: `/exit` in Claude Code, `/quit` in Codex. The web app's
 server is still running, so Claude Code asks what to do with it: choose **Exit and stop tasks**.
 On the project's page:
 
-- The blocked list shows what tried to send and wasn't allowed: npm's audit, the server's
+- The blocked list shows what tried to send and wasn't allowed: npm's audit, the apps'
   telemetry, and anything else your run tripped. Each agent's own logging shows up too: Claude
   Code's (`http-intake.logs.us5.datadoghq.com`, *Send*) or Codex's (`ab.chatgpt.com/otlp/`), and
   so do the project's browser's own sends to Google. Leave them. They're fair defaults, and a call you
@@ -419,7 +427,7 @@ install script's cache file, the built app, and on a Mac, figlet. They stay in t
 
 > **Copy, review, apply:** only what you apply comes back. That's the work, not the byproducts.
 
-## Delete the folder
+## 8. Delete the folder
 
 On the project's page, **New Session → Open Terminal**. Make sure the terminal you type into has
 the project's border: this command deletes the whole project folder. On a Mac:
@@ -453,7 +461,7 @@ see what happened without having watched it happen.
 The agent ran without a single permission prompt. It installed packages, ran a stranger's
 install script, used `sudo`, built two apps you used with it, and committed its work. None of that needed
 your approval, because the edge held: it worked in its own copy, it could download from anywhere
-and send only where you allowed (npm's audit and the server's telemetry never left), and its API
+and send only where you allowed (npm's audit and the apps' telemetry never left), and its API
 key was a stand-in. The permissiveness didn't go
 away; the decisions moved to the edge, where you made three of them on purpose: one Allow, one
 push and one Apply.

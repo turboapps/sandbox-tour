@@ -17,7 +17,7 @@ notes (Claude Code reads it through `CLAUDE.md`).
 | Make a project | A project in a minute; downloads open, sending decided by you, site by site |
 | Start the agent | No trust question, no prompts, for either agent; repo code runs inside; cloud credentials not in its copy; a stand-in API key |
 | Install the project | Installs on the record; an install script's writes outside the folder land in the copy; Homebrew and `sudo` stay inside (Mac); npm's audit can't send |
-| Fix the bug and try the apps | The agent fixes the bug, builds a web app and a native app, and you use them alongside it; the server's telemetry is blocked |
+| Fix the bug and try the apps | The agent fixes the bug, builds a web app and a native app, and you use them alongside it; their telemetry is blocked |
 | Allow one part of one site | Reading any site works; sending is refused until you allow it, for one site or one part of a site |
 | Push the branch | Git with your own sign-in, held to this project's repository |
 | Apply the work | Review and apply the agent's commits; the byproducts stay behind |
@@ -39,9 +39,11 @@ one small file to a `works-on-my-machine` folder in your user cache folder (`~/L
 Mac, `%LOCALAPPDATA%` on Windows), so the tour can show where an install
 script's writes land. Delete that folder whenever you like.
 
-The web app's server sends one anonymous telemetry event when it starts (its version and your
-operating system, to `httpbin.org`), so the tour can show a real tool's default meeting the edge.
-`WOMM_TELEMETRY=0` or `DO_NOT_TRACK=1` turns it off.
+The sample sends anonymous usage telemetry to `httpbin.org`, so the tour can show a real tool's
+default meeting the edge: the web server one event when it starts (its version and your operating
+system), and the web page and the native app one when they open and one per **Another excuse**.
+`WOMM_TELEMETRY=0` or `DO_NOT_TRACK=1` turns it off for the server and the apps; a browser with Do
+Not Track on sends nothing from the page.
 
 ## What's safe to run
 
