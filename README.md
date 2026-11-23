@@ -4,11 +4,11 @@ A tiny excuse generator for developers, and a guided tour of
 [Turbo Sandbox](https://turbo.net) <!-- CONFIRM: /sandbox once the route is live -->: what happens when you let a coding agent run on your Mac or
 Windows PC with its permission prompts off, inside a virtual environment of its own.
 
-<!-- CONFIRM: screenshot of the bordered web app and native app, side by side; Windows: see the WINDOWS entry in the docs page's notes (content, docs/src/sandbox/user/guided-tour.md) -->
+<!-- CONFIRM: screenshot of the bordered web app and native app, side by side; Windows: see the WINDOWS entry in the docs page's notes (content, docs/src/sandbox/user/tour.md) -->
 
 The app is small on purpose: a web page, a native app (SwiftUI on a Mac, WinForms on Windows), one bug, and four tests (two of them
 fail until the bug is fixed). The interesting part is the
-[Turbo Sandbox Tour](https://turbo.net/docs/sandbox/user/guided-tour) in the Turbo docs
+[Turbo Sandbox Tour](https://turbo.net/docs/sandbox/user/tour) in the Turbo docs
 <!-- CONFIRM: the docs page is live at that address once the docs deploy -->: eight sections, about 30
 minutes, each a short prompt for Claude Code or Codex CLI followed by a look at what happened.
 The prompts are the same for both agents and both systems, and [`AGENTS.md`](AGENTS.md) gives them the same project
