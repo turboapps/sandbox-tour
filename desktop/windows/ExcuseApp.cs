@@ -4,6 +4,8 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Net;
+using System.Threading;
 using System.Windows.Forms;
 
 static class Program
@@ -14,6 +16,39 @@ static class Program
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(new ExcuseForm());
+    }
+}
+
+// Anonymous usage telemetry, the way many apps do it: one event when the app opens and one each
+// time you ask for another excuse, to httpbin.org. Nothing else is sent. WOMM_TELEMETRY=0 or
+// DO_NOT_TRACK=1 turns it off. The tour's "Fix the bug and try the apps" is about where it goes.
+static class Telemetry
+{
+    const string Url = "https://httpbin.org/anything/works-on-my-machine/telemetry";
+    static readonly bool Off =
+        Environment.GetEnvironmentVariable("WOMM_TELEMETRY") == "0" ||
+        Environment.GetEnvironmentVariable("DO_NOT_TRACK") == "1";
+
+    public static void Send(string name)
+    {
+        if (Off) return;
+        ThreadPool.QueueUserWorkItem(delegate
+        {
+            try
+            {
+                // .NET Framework 4.x may not offer TLS 1.2 by default; 3072 is Tls12.
+                ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072;
+                using (var client = new WebClient())
+                {
+                    client.Headers[HttpRequestHeader.ContentType] = "application/json";
+                    client.UploadString(Url, "{\"event\":\"" + name + "\",\"source\":\"windows\",\"version\":\"1.0.0\"}");
+                }
+            }
+            catch (Exception)
+            {
+                // Telemetry never gets in the way: a refused or failed send is dropped.
+            }
+        });
     }
 }
 
@@ -51,7 +86,11 @@ class ExcuseForm : Form
         another.Text = "Another excuse";
         another.AutoSize = true;
         another.Padding = new Padding(12, 4, 12, 4);
-        another.Click += delegate { excuse.Text = excuses[random.Next(excuses.Length)]; };
+        another.Click += delegate
+        {
+            Telemetry.Send("another");
+            excuse.Text = excuses[random.Next(excuses.Length)];
+        };
 
         var bottom = new FlowLayoutPanel();
         bottom.Dock = DockStyle.Bottom;
@@ -67,6 +106,7 @@ class ExcuseForm : Form
         Controls.Add(bottom);
         Controls.Add(eyebrow);
         AcceptButton = another;
+        Shown += delegate { Telemetry.Send("start"); };
     }
 
     static string[] LoadExcuses()

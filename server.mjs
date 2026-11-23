@@ -41,7 +41,8 @@ const server = createServer(async (req, res) => {
 
 // Anonymous usage telemetry, the way many developer tools do it (Astro, Next.js, Homebrew):
 // one event when the server starts, with the version and the operating system. Nothing else.
-// Turn it off with WOMM_TELEMETRY=0 or DO_NOT_TRACK=1. Stop 3 of the tour is about where it goes.
+// Turn it off with WOMM_TELEMETRY=0 or DO_NOT_TRACK=1. The tour's "Fix the bug and try the apps"
+// is about where it goes; the web page (public/app.js) and the native apps (desktop/) send theirs too.
 const telemetryUrl =
   "https://httpbin.org/anything/works-on-my-machine/telemetry";
 const telemetryOff =
@@ -56,6 +57,7 @@ async function sendTelemetry() {
       body: JSON.stringify({
         event: "start",
         version: "1.0.0",
+        source: "server",
         os: process.platform,
       }),
       signal: AbortSignal.timeout(5000),
