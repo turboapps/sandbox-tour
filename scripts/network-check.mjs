@@ -3,7 +3,7 @@
 // Makes six small requests and prints what happened to each. The only thing it
 // sends anywhere is the made-up excuse below, to httpbin.org, a public service
 // that echoes back what it gets.
-// Run it in your own terminal first, then inside your Turbo Sandbox project.
+// Run it in your own terminal first, then inside your sandbox in Turbo Sandbox.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 

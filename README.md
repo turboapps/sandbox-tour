@@ -16,14 +16,14 @@ notes (Claude Code reads it through `CLAUDE.md`).
 
 | Section | What you'll see |
 | :--- | :--- |
-| Make a project | A project in a minute; downloads open, sending decided by you, site by site |
+| Make a sandbox | A sandbox in a minute; downloads open, sending decided by you, site by site |
 | Start the agent | No trust question, no prompts, for either agent; repo code runs inside; cloud credentials not in its copy; a stand-in API key |
 | Install the project | Installs on the record; an install script's writes outside the folder land in the copy; Homebrew and `sudo` stay inside (Mac); npm's audit can't send |
 | Fix the bug and try the apps | The agent fixes the bug, builds a web app and a native app, and you use them alongside it; their telemetry is blocked |
 | Allow one part of one site | Reading any site works; sending is refused until you allow it, for one site or one part of a site |
-| Push the branch | Git with your own sign-in, held to this project's repository |
+| Push the branch | Git with your own sign-in, held to the repository this sandbox came from |
 | Apply the work | Review and apply the agent's commits; the byproducts stay behind |
-| Delete the folder | `rm -rf` of the project's folder hits only the copy; a record of what the agent did |
+| Delete the folder | `rm -rf` of the sample's folder hits only the copy; a record of what the agent did |
 
 ## Run it without Turbo
 
