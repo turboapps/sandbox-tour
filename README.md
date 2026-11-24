@@ -17,7 +17,7 @@ notes (Claude Code reads it through `CLAUDE.md`).
 | Section | What you'll see |
 | :--- | :--- |
 | Make a sandbox | A sandbox in a minute; downloads open, sending decided by you, site by site |
-| Start the agent | No trust question, no prompts, for either agent; repo code runs inside; cloud credentials not in its copy; a stand-in API key |
+| Start the agent | No trust question, no prompts, for either agent; repo code runs inside; SSH keys and cloud credentials not in its copy; a stand-in API key |
 | Install the project | Installs on the record; an install script's writes outside the folder land in the copy; Homebrew and `sudo` stay inside (Mac); npm's audit can't send |
 | Fix the bug and try the apps | The agent fixes the bug, builds a web app and a native app, and you use them alongside it; their telemetry is blocked |
 | Allow one part of one site | Reading any site works; sending is refused until you allow it, for one site or one part of a site |
@@ -51,8 +51,8 @@ Not Track on sends nothing from the page.
 
 Everything here is safe to run on your own computer, inside Turbo or not:
 
-- `scripts/peek.mjs` checks whether a few credential folders exist and counts their entries. It
-  never prints names or contents.
+- `scripts/peek.mjs` checks whether a few credential folders and files exist, counts the folders'
+  entries, and counts the private keys in your SSH folder. It never prints names or contents.
 - `scripts/network-check.mjs` makes five small HTTPS requests and one `git ls-remote`. The only
   thing it sends is a made-up excuse, to `httpbin.org`, a public service that echoes it back.
 - `scripts/whoami-key.mjs` prints a fingerprint of an API key (start, last four characters, length,

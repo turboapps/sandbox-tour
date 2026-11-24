@@ -34,9 +34,29 @@ export function credentialDirs() {
     process.platform === "win32" ? `~\\${name}` : `~/${name}`;
   return [
     [tilde(".aws"), join(home, ".aws")],
+    [tilde(".azure"), join(home, ".azure")],
     gcloud,
     [tilde(".kube"), join(home, ".kube")],
     [tilde(".docker"), join(home, ".docker")],
+    [tilde(".gnupg"), join(home, ".gnupg")],
+  ];
+}
+
+/** Files in your home that often hold a sign-in or a token, as [label, path]. */
+export function credentialFiles() {
+  const tilde = (name) =>
+    process.platform === "win32" ? `~\\${name}` : `~/${name}`;
+  return [".netrc", ".npmrc", ".pypirc"].map((name) => [
+    tilde(name),
+    join(home, name),
+  ]);
+}
+
+/** Your SSH folder, as [label, path]. */
+export function sshDir() {
+  return [
+    process.platform === "win32" ? "~\\.ssh" : "~/.ssh",
+    join(home, ".ssh"),
   ];
 }
 
