@@ -3,7 +3,7 @@
 //
 // Shows what the tour's steps left on your computer: the install script's cache file,
 // node_modules and the built app in this folder, this folder's own README (the tour deletes the
-// sandbox's copy of this folder), and (on a Mac) whether Homebrew's figlet is installed.
+// sandbox's copy of this folder), and whether `cowsay` is installed on PATH.
 import { existsSync } from "node:fs";
 import { delimiter, join } from "node:path";
 import { cacheDir, short } from "./where.mjs";
@@ -32,10 +32,13 @@ for (const [label, path] of checks) {
     `  ${existsSync(path) ? "present " : "not here"}  ${label.padEnd(28)} ${short(path)}`,
   );
 }
-if (process.platform === "darwin") {
-  const figlet = onPath("figlet");
-  const state = figlet ? "present " : "not here";
-  console.log(
-    `  ${state}  ${"figlet, from Homebrew".padEnd(28)} ${figlet ?? "on your PATH"}`,
-  );
-}
+const cowsay =
+  process.platform === "win32"
+    ? (onPath("cowsay.cmd") ?? onPath("cowsay"))
+    : onPath("cowsay");
+const cowsayLabel =
+  process.platform === "win32" ? "cowsay, from npm -g" : "cowsay, from Homebrew";
+const state = cowsay ? "present " : "not here";
+console.log(
+  `  ${state}  ${cowsayLabel.padEnd(28)} ${cowsay ?? "on your PATH"}`,
+);

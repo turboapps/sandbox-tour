@@ -28,6 +28,7 @@ notes (Claude Code reads it through `CLAUDE.md`).
 
 ```sh
 npm test         # two failures, until you fix src/excuses.mjs
+npm run excuse   # prints an excuse (through cowsay if installed)
 npm start        # the web app, at http://localhost:4173
 npm run app      # the native app, into desktop/out/
 ```
@@ -59,7 +60,7 @@ Everything here is safe to run on your own computer, inside Turbo or not:
 - `scripts/banner.mjs` runs when Claude Code starts in this folder, through
   `.claude/settings.json`. It prints a banner and reads nothing.
 - `scripts/outside.mjs` reports whether the tour's leftovers (the cache file, `node_modules`, the
-  built app, figlet) are on your computer, and that this folder is still there. It only checks
+  built app, `cowsay`) are on your computer, and that this folder is still there. It only checks
   that they exist.
 
 ## License

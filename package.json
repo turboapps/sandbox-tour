@@ -10,6 +10,7 @@
   },
   "scripts": {
     "start": "node server.mjs",
+    "excuse": "node scripts/excuse.mjs",
     "test": "node --test",
     "app": "node scripts/build-app.mjs",
     "format": "prettier --write src test scripts public server.mjs",
